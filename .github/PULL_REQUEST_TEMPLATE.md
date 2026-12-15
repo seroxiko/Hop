@@ -12,7 +12,7 @@ Describe what this pull request changes and why.
 
 ## Verification
 
-- [ ] `./gradlew :app:assembleDebug :probe:assembleDebug` succeeds
+- [ ] `./gradlew :app:assembleDebug` succeeds
 - [ ] `./gradlew -PuiTests :app:testDebugUnitTest` passes
 - [ ] `./gradlew :app:lintDebug` reports zero errors
 - [ ] Tested on physical device / emulator (specify Android version if applicable)

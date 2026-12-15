@@ -8,7 +8,7 @@ Thank you for your interest in contributing to **Hop**! Whether you are fixing a
 2. Clone the repository and open it in Android Studio, or build from the command line:
 
 ```bash
-./gradlew :app:assembleDebug :probe:assembleDebug
+./gradlew :app:assembleDebug
 ```
 
 ## Running Tests & Lint
@@ -23,7 +23,7 @@ Before opening a pull request, verify that all unit tests, Robolectric UI tests,
 
 ## Adding a Translation
 
-1. Copy `app/src/main/res/values/strings.xml` to `app/src/main/res/values-<lang>/strings.xml` (and optionally `probe/src/main/res/values-<lang>/strings.xml`).
+1. Copy `app/src/main/res/values/strings.xml` to `app/src/main/res/values-<lang>/strings.xml`.
 2. Keep format placeholders (`%1$s`, `%1$d`, `%1$.2f`, etc.) intact and keep `map_retry_keyword` matching a substring of both `map_unavailable_retry` and `map_update_retry`.
 3. Register the locale in:
    - `app/src/main/res/xml/locales_config.xml`

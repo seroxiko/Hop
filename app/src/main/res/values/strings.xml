@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Hop</string>
-    <string name="xposed_description">Hop — GPS test simulator for Hop Probe and debuggable apps (Android 8–16). Select LSPosed in Hop settings.</string>
+    <string name="xposed_description">Hop — GPS test simulator for debuggable apps (Android 8–16). Select LSPosed in Hop settings.</string>
 
     <!-- HUD & Map -->
     <string name="action_start">Start</string>
@@ -115,7 +115,6 @@
     <string name="menu_target_app_hint">Receiver package for LSPosed</string>
     <string name="target_app_desc">Package name of your debuggable build enabled in LSPosed scope</string>
     <string name="target_app_hint">Package name</string>
-    <string name="target_choose_probe">Select “Hop Probe”</string>
     <string name="target_invalid_pkg">Check package name format.</string>
 
     <string name="menu_check_gps">Check GPS</string>
@@ -128,7 +127,7 @@
 
     <string name="menu_help">How to use</string>
     <string name="help_title">How to control GPS</string>
-    <string name="help_lsposed">Enable the “Hop” module in LSPosed for “Hop Probe” or your debuggable app and restart the receiver. Choose the package in Hop settings under “Target app”.\n\nReceiver\n%1$s\n\nSupports GPS, Network, Fused and Passive providers in Android LocationManager (Android 8–16). Active status means sending; verify reception in the target app.</string>
+    <string name="help_lsposed">Enable the “Hop” module in LSPosed for your debuggable app and restart the receiver. Choose the package in Hop settings under “Target app”.\n\nReceiver\n%1$s\n\nSupports GPS, Network, Fused and Passive providers in Android LocationManager (Android 8–16). Active status means sending; verify reception in the target app.</string>
     <string name="help_smali">Smali mode uses Android\'s system mock GPS provider. Access depends on your ROM and installed patches. Hop does not install patches or alter developer options. Stop other GPS simulators before starting. Hop sends identical fixes to GPS and, if enabled, Android\'s network provider. Tap “Stop” when finished.</string>
     <string name="help_common">\n\nTap the map to place the marker and press “Start”. Open Settings via the top-right gear button or by long-pressing the map or Start/Stop button. Pan with one or two fingers and pinch to zoom.\n\nTo switch delivery methods, stop transmission and open “Method”. “Appearance” offers 7 map themes including dark OLED Mirage. In “Route” mode, quick side buttons let you cycle speed, add/undo points, toggle loop, pause, and import/export GPX.\n\nThe map is GPU vector-rendered using OpenStreetMap data. The tile server receives your IP address and visible tile coordinates.</string>
 
@@ -139,7 +138,7 @@
     <string name="method_lsposed_sub">Debuggable app · %1$s</string>
     <string name="method_stop_first">Tap “Stop” first, then switch method.</string>
     <string name="method_lsposed_sub_title">Module for debuggable builds</string>
-    <string name="method_lsposed_guide">Enable the “Hop” module in LSPosed for “Hop Probe” or your debuggable app, then restart the receiver.\n\nReceiver\n%1$s</string>
+    <string name="method_lsposed_guide">Enable the “Hop” module in LSPosed for your debuggable app, then restart the receiver.\n\nReceiver\n%1$s</string>
     <string name="method_smali_toast">Smali selected. You can test access in Hop settings.</string>
 
     <!-- Route Options Dialog -->

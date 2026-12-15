@@ -11,7 +11,7 @@ import java.util.List;
 final class State {
     static Output.Method method=Output.Method.SMALI;
     static boolean scoped(){return method==Output.Method.LSPOSED;}
-    static final String DEMO = "dev.hop.probe";
+    static final String DEMO = "com.example.debug";
     static final Motion m = new Motion();
     static SharedPreferences prefs;
     static boolean running;

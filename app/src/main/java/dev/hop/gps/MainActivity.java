@@ -426,7 +426,6 @@ public final class MainActivity extends Activity {
         LinearLayout box=form();
         add(box,label(this,getString(R.string.target_app_desc),14,atlas.style().muted,false),FULL,WRAP,0,0,12);
         EditText pkg=field(box,getString(R.string.target_app_hint),State.target,false);
-        add(box,button(this,getString(R.string.target_choose_probe),v->pkg.setText(State.DEMO)),FULL,46,0,0,10);
         formDialog(getString(R.string.menu_target_app),box,()->{
             String id=pkg.getText().toString().trim();
             if(!id.matches("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+"))throw new IllegalArgumentException(getString(R.string.target_invalid_pkg));

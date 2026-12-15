@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposed_description">Hop — 面向 Hop Probe 与可调试应用的 GPS 测试模拟器（Android 8–16）。请在 Hop 设置中选择 LSPosed。</string>
+    <string name="xposed_description">Hop — 面向可调试应用的 GPS 测试模拟器（Android 8–16）。请在 Hop 设置中选择 LSPosed。</string>
 
     <string name="action_start">开始</string>
     <string name="action_stop">停止</string>
@@ -110,7 +110,6 @@
     <string name="menu_target_app_hint">LSPosed 接收包名</string>
     <string name="target_app_desc">在 LSPosed 作用域中启用的可调试应用包名</string>
     <string name="target_app_hint">包名</string>
-    <string name="target_choose_probe">选择 “Hop Probe”</string>
     <string name="target_invalid_pkg">请检查包名格式。</string>
 
     <string name="menu_check_gps">检测 GPS</string>
@@ -123,7 +122,7 @@
 
     <string name="menu_help">使用说明</string>
     <string name="help_title">使用指南</string>
-    <string name="help_lsposed">在 LSPosed 中为“Hop Probe”或你的可调试应用启用“Hop”模块并重启目标应用。在“目标应用”中填写包名。\n\n接收包名\n%1$s\n\n支持 Android LocationManager 的 GPS、Network、Fused 与 Passive 提供程序（Android 8–16）。</string>
+    <string name="help_lsposed">在 LSPosed 中为你的可调试应用启用“Hop”模块并重启目标应用。在“目标应用”中填写包名。\n\n接收包名\n%1$s\n\n支持 Android LocationManager 的 GPS、Network、Fused 与 Passive 提供程序（Android 8–16）。</string>
     <string name="help_smali">Smali 模式使用 Android 系统模拟位置提供程序。开始前请停止其他定位模拟应用。Hop 不会修改开发者选项，使用完毕请点击“停止”。</string>
     <string name="help_common">\n\n点击地图选择坐标并按“开始”。点击右上角齿轮或长按地图打开设置。在路线模式下，右侧快捷栏支持切换速度、添加/撤销点位、循环、暂停及导入/导出 GPX。\n\n地图基于 OpenStreetMap 数据由 GPU 实时矢量渲染。</string>
 
@@ -133,7 +132,7 @@
     <string name="method_lsposed_sub">可调试应用 · %1$s</string>
     <string name="method_stop_first">请先点击“停止”，再切换方式。</string>
     <string name="method_lsposed_sub_title">面向可调试版本的模块</string>
-    <string name="method_lsposed_guide">请在 LSPosed 中为“Hop Probe”或你的可调试应用启用“Hop”模块，然后重启目标应用。\n\n接收包名\n%1$s</string>
+    <string name="method_lsposed_guide">请在 LSPosed 中为你的可调试应用启用“Hop”模块，然后重启目标应用。\n\n接收包名\n%1$s</string>
     <string name="method_smali_toast">已选择 Smali，可在设置中检测权限。</string>
 
     <string name="route_length_sub">长度：%1$s · %2$d 个点</string>

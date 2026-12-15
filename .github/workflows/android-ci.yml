@@ -31,8 +31,8 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Assemble Hop and Hop Probe APKs
-        run: ./gradlew :app:assembleDebug :probe:assembleDebug --no-daemon
+      - name: Assemble Hop debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon
 
       - name: Run unit and Robolectric UI tests
         run: ./gradlew -PuiTests :app:testDebugUnitTest --no-daemon
@@ -50,11 +50,9 @@ jobs:
             app/build/test-results/
           retention-days: 7
 
-      - name: Upload debug APKs
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: hop-debug-apks
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            probe/build/outputs/apk/debug/probe-debug.apk
+          name: hop-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14

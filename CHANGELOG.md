@@ -15,8 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Open-source release packaging**: MIT License, English documentation, CI workflow, issue/PR templates, ProGuard rules, and environment-based release signing configuration.
 
 ### Changed
-- Migrated application & LSPosed module identifiers to `dev.hop.gps` (`HopModule`) and `dev.hop.probe` (`Hop Probe`).
-- Updated foreground service, map status indicators, dialogs, and **Hop Probe** to use localized string resources throughout.
+- Migrated application & LSPosed module identifiers to `dev.hop.gps` (`HopModule`).
+- Updated foreground service, map status indicators, and dialogs to use localized string resources throughout.
 - Removed unused MapLibre transitive permissions (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE`) via manifest merger directives.
 
 ### Fixed

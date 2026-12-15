@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposed_description">Hop — simulateur GPS de test pour Hop Probe et apps débogables (Android 8–16). Choisissez LSPosed dans les paramètres Hop.</string>
+    <string name="xposed_description">Hop — simulateur GPS de test pour apps débogables (Android 8–16). Choisissez LSPosed dans les paramètres Hop.</string>
 
     <string name="action_start">Démarrer</string>
     <string name="action_stop">Arrêter</string>
@@ -110,7 +110,6 @@
     <string name="menu_target_app_hint">Destinataire LSPosed</string>
     <string name="target_app_desc">Nom du paquet de votre build débogable dans LSPosed</string>
     <string name="target_app_hint">Nom du paquet</string>
-    <string name="target_choose_probe">Choisir « Hop Probe »</string>
     <string name="target_invalid_pkg">Vérifiez le nom du paquet.</string>
 
     <string name="menu_check_gps">Tester le GPS</string>
@@ -123,7 +122,7 @@
 
     <string name="menu_help">Aide</string>
     <string name="help_title">Comment utiliser Hop</string>
-    <string name="help_lsposed">Activez le module « Hop » dans LSPosed pour « Hop Probe » ou votre app débogable, puis redémarrez-la. Choisissez le paquet dans « Application cible ».\n\nDestinataire\n%1$s\n\nPrend en charge GPS, Network, Fused et Passive dans LocationManager (Android 8–16).</string>
+    <string name="help_lsposed">Activez le module « Hop » dans LSPosed pour votre app débogable, puis redémarrez-la. Choisissez le paquet dans « Application cible ».\n\nDestinataire\n%1$s\n\nPrend en charge GPS, Network, Fused et Passive dans LocationManager (Android 8–16).</string>
     <string name="help_smali">Le mode Smali utilise le fournisseur GPS de test système Android. Arrêtez les autres simulateurs avant de démarrer. Hop ne modifie pas les options développeur.</string>
     <string name="help_common">\n\nTouchez la carte pour placer le repère et appuyez sur « Démarrer ». Ouvrez les paramètres via l\'icône engrenage ou un appui long. En mode Itinéraire, les boutons latéraux donnent accès rapide à la vitesse, l\'ajout/annulation, la boucle, la pause et le GPX.\n\nLa carte vectorielle est rendue par GPU à partir des données OpenStreetMap.</string>
 
@@ -133,7 +132,7 @@
     <string name="method_lsposed_sub">App débogable · %1$s</string>
     <string name="method_stop_first">Appuyez sur « Arrêter » avant de changer de méthode.</string>
     <string name="method_lsposed_sub_title">Module pour builds débogables</string>
-    <string name="method_lsposed_guide">Activez le module « Hop » dans LSPosed pour « Hop Probe » ou votre app débogable et redémarrez-la.\n\nDestinataire\n%1$s</string>
+    <string name="method_lsposed_guide">Activez le module « Hop » dans LSPosed pour votre app débogable et redémarrez-la.\n\nDestinataire\n%1$s</string>
     <string name="method_smali_toast">Smali sélectionné. Testez l\'accès dans les paramètres.</string>
 
     <string name="route_length_sub">Longueur : %1$s · %2$d pts</string>

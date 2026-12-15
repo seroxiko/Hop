@@ -88,7 +88,7 @@ Captured on a physical Android device running **Hop 1.0.0** (MapLibre Native Ope
 - **7 Built-In Map & UI Themes** — Live-switchable palettes across map layers, pins, arrows, dialogs, and HUD buttons, including a true night OLED theme (**Mirage**).
 - **Route Mode Floating Side Toolbar** — Quick-access side rail shown in Route mode: cycle speed presets (long-press to customize), add/finish waypoints, undo last point (long-press to clear route), toggle loop, preview/pause playback, and import/export GPX.
 - **6 Languages + Per-App Locale** — English, Russian, German, Spanish, French, and Simplified Chinese, switchable directly in Settings or via Android 13+ Per-App Language.
-- **Dual Delivery Engines** — Switch between Android's system test-provider API (**Smali**, default) and a built-in **LSPosed** Xposed module for debuggable apps, complete with the companion **Hop Probe** receiver (`dev.hop.probe`).
+- **Dual Delivery Engines** — Switch between Android's system test-provider API (**Smali**, default) and a built-in **LSPosed** Xposed module for debuggable apps.
 - **Broad Device Compatibility** — Android 8.0 through Android 16 (API 26–36), OpenGL ES rendering (no Vulkan hardware requirement), universal 4-ABI packaging (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`), adaptive layout for phones, foldables, tablets, split-screen, and keyboard/mouse input.
 - **Zero Location Permissions** — Hop never declares `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE`, or `SYSTEM_ALERT_WINDOW`.
 
@@ -163,14 +163,13 @@ Hop never modifies Developer Options or shows mock-location nag prompts on launc
 Built-in Xposed API 82 module for isolated testing without touching system-wide GPS providers.
 
 1. Open **⚙ Settings → Method → LSPosed**.
-2. In LSPosed Manager, enable the **Hop** module (`dev.hop.gps`) and add **Hop Probe** (`dev.hop.probe`) or your own `debuggable` app to its scope.
+2. In LSPosed Manager, enable the **Hop** module (`dev.hop.gps`) and add your `debuggable` target app to its scope.
 3. Force-stop and relaunch the target app after changing LSPosed scope.
 4. Set the receiver package in **⚙ Settings → Target app**, pick a point or route, and tap **Start**.
 
 **LSPosed hook coverage (Android 8–16):**
 - Providers: `gps`, `network`, `fused`, `passive`
 - Methods: `getLastKnownLocation`, `getCurrentLocation` (API 30+), `requestLocationUpdates` (all `LocationListener` overloads), `requestSingleUpdate` (legacy), `isProviderEnabled`, `removeUpdates`
-- Companion app: install `Hop-Probe.apk` (`dev.hop.probe`) to verify live coordinates, speed, bearing, and fix count without granting location permissions to the receiver.
 
 ---
 
@@ -205,8 +204,8 @@ See [SECURITY.md](SECURITY.md) for details and private vulnerability reporting.
 ### Build & Test Commands
 
 ```bash
-# Build Hop and Hop Probe debug APKs
-./gradlew :app:assembleDebug :probe:assembleDebug
+# Build Hop debug APK
+./gradlew :app:assembleDebug
 
 # Run JVM unit tests
 ./gradlew :app:testDebugUnitTest
@@ -221,7 +220,7 @@ See [SECURITY.md](SECURITY.md) for details and private vulnerability reporting.
 On Windows PowerShell:
 
 ```powershell
-.\gradlew.bat :app:assembleDebug :probe:assembleDebug
+.\gradlew.bat :app:assembleDebug
 .\gradlew.bat -PuiTests :app:testDebugUnitTest :app:lintDebug
 ```
 

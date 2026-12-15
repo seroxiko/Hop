@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Vector GPS" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Тестовый маршрут</name>
+    <trkseg>
+      <trkpt lat="55.751244" lon="37.618423"/>
+      <trkpt lat="55.751560" lon="37.618780"/>
+      <trkpt lat="55.751420" lon="37.619320"/>
+      <trkpt lat="55.751100" lon="37.619130"/>
+      <trkpt lat="55.751244" lon="37.618423"/>
+    </trkseg>
+  </trk>
+</gpx>

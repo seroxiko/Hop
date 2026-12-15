@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Hop — тестовый GPS для Hop Probe и отладочных приложений (Android 8–16). Выберите LSPosed в настройках Hop.</string>
+
+    <!-- HUD & Map -->
+    <string name="action_start">Старт</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_cd">%1$s. Удерживайте, чтобы открыть меню</string>
+    <string name="settings_title">Настройки</string>
+    <string name="credit_cd">© Участники OpenStreetMap. Условия использования карты</string>
+    <string name="map_cd">OpenStreetMap. Коснитесь карты для выбора, перемещайте одним или двумя пальцами. Удерживайте для меню.</string>
+
+    <string name="map_loading">Загрузка карты…</string>
+    <string name="map_loading_osm">Загрузка OpenStreetMap…</string>
+    <string name="map_updating">Обновление карты…</string>
+    <string name="map_retry_keyword">повторить</string>
+    <string name="map_unavailable_retry">Карта недоступна · повторить</string>
+    <string name="map_update_retry">Обновление карты · повторить</string>
+
+    <!-- Route Side Rail -->
+    <string name="rail_speed_cd">Скорость: %1$s км/ч. Нажмите для смены, удерживайте для настройки</string>
+    <string name="rail_add_cd">Добавлять точки маршрута</string>
+    <string name="rail_done_cd">Завершить добавление точек</string>
+    <string name="rail_undo_cd">Удалить последнюю точку. Удерживайте для очистки</string>
+    <string name="rail_loop_cd">По кругу</string>
+    <string name="rail_play_cd">Предпросмотр маршрута</string>
+    <string name="rail_pause_cd">Пауза</string>
+    <string name="rail_resume_cd">Продолжить</string>
+    <string name="rail_import_cd">Загрузить маршрут GPX</string>
+    <string name="rail_export_cd">Сохранить маршрут GPX</string>
+
+    <!-- Themes -->
+    <string name="theme_hop_sub">Сиреневый поп</string>
+    <string name="theme_anchor_sub">Тёплый пергамент</string>
+    <string name="theme_stroke_sub">Архитектурная тушь</string>
+    <string name="theme_mirage_sub">Ночной OLED</string>
+    <string name="theme_shift_sub">Техно-прибор</string>
+    <string name="theme_moss_sub">Скандинавский атлас</string>
+    <string name="theme_flip_sub">Лёд и градиент</string>
+
+    <!-- Settings & Modes -->
+    <string name="mode_point">Точка</string>
+    <string name="mode_route">Маршрут</string>
+    <string name="status_idle">Ожидание</string>
+    <string name="status_sending">Передача · %1$s</string>
+    <string name="status_preview">Просмотр маршрута</string>
+    <string name="points_short">%1$d т.</string>
+
+    <string name="menu_method">Метод</string>
+    <string name="menu_method_hint_smali">Системный тестовый GPS</string>
+    <string name="menu_appearance">Оформление</string>
+    <string name="menu_appearance_sub">%1$d тем карты и интерфейса</string>
+    <string name="menu_language">Язык</string>
+    <string name="menu_language_sub">Язык интерфейса</string>
+    <string name="lang_system">Как в системе</string>
+
+    <string name="menu_to_point">Вернуться к точке</string>
+    <string name="menu_to_point_hint">Переключиться на одну точку</string>
+    <string name="menu_to_route">Маршрут</string>
+    <string name="menu_to_route_hint">Движение по точкам и GPX</string>
+
+    <string name="menu_done">Готово</string>
+    <string name="menu_done_hint">Завершить расстановку точек</string>
+    <string name="menu_add_points">Добавлять точки</string>
+    <string name="menu_add_points_hint">Нажимайте на карту для добавления</string>
+    <string name="menu_undo_point">Отменить последнюю точку</string>
+
+    <string name="menu_speed">Скорость</string>
+    <string name="menu_speed_hint">Скорость движения по маршруту</string>
+    <string name="speed_unit">%1$s км/ч</string>
+    <string name="speed_preset">Пресет %1$d</string>
+    <string name="speed_edit">Изменить скорости</string>
+    <string name="speed_edit_hint">Задать свои значения км/ч</string>
+    <string name="speed_dialog_title">Скорости, км/ч</string>
+    <string name="speed_field_hint">Скорость %1$d</string>
+    <string name="speed_range_error">Допустимо от 0,1 до 300 км/ч.</string>
+
+    <string name="menu_resume">Продолжить</string>
+    <string name="menu_pause">Пауза</string>
+    <string name="menu_restart_route">Пройти с начала</string>
+    <string name="menu_preview">Предпросмотр</string>
+
+    <string name="menu_options_gpx">Опции и GPX</string>
+    <string name="menu_options_gpx_hint">Повтор, импорт и экспорт маршрута</string>
+
+    <string name="menu_enter_point">Ввести точку</string>
+    <string name="menu_enter_coords">Ввести координаты</string>
+    <string name="coords_title">Координаты</string>
+    <string name="coords_add_title">Добавить точку</string>
+    <string name="lat_label">Широта  −90 … 90</string>
+    <string name="lat_hint">Широта</string>
+    <string name="lon_label">Долгота  −180 … 180</string>
+    <string name="lon_hint">Долгота</string>
+    <string name="coords_range_error">Координаты вне диапазона.</string>
+
+    <string name="menu_favorites">Избранное</string>
+    <string name="fav_empty">Список пуст</string>
+    <string name="fav_count">Точек: %1$d</string>
+    <string name="fav_save">＋   Сохранить позицию</string>
+    <string name="fav_save_hint">Добавить текущую точку в список</string>
+    <string name="fav_remove">Удалить текущую позицию</string>
+    <string name="fav_remove_hint">Убрать из избранного</string>
+    <string name="fav_saved_hint">Сохранённая точка</string>
+
+    <string name="menu_center">К выбранной позиции</string>
+
+    <string name="menu_zoom">Масштаб карты</string>
+    <string name="zoom_in">Приблизить</string>
+    <string name="zoom_in_hint">Увеличить масштаб (+1)</string>
+    <string name="zoom_out">Отдалить</string>
+    <string name="zoom_out_hint">Уменьшить масштаб (−1)</string>
+
+    <string name="menu_target_app">Приложение</string>
+    <string name="menu_target_app_hint">Получатель для LSPosed</string>
+    <string name="target_app_desc">Имя пакета вашей debug-сборки из области действия LSPosed</string>
+    <string name="target_app_hint">Имя пакета</string>
+    <string name="target_choose_probe">Выбрать «Hop Probe»</string>
+    <string name="target_invalid_pkg">Проверьте имя пакета.</string>
+
+    <string name="menu_check_gps">Проверить GPS</string>
+    <string name="menu_check_gps_hint">Тест системного провайдера</string>
+    <string name="check_gps_title">Проверка GPS</string>
+    <string name="check_gps_running">Сеанс уже запущен. Для новой проверки сначала нажмите «Стоп».</string>
+    <string name="check_gps_ok">Тестовый источник создан, включён и удалён. Можно запускать передачу с текущими настройками телефона. Координаты при проверке не передавались.</string>
+    <string name="check_gps_unavailable">Проверка недоступна.</string>
+    <string name="check_gps_unchanged">Настройки телефона не изменялись.</string>
+
+    <string name="menu_help">Как пользоваться</string>
+    <string name="help_title">Как управлять GPS</string>
+    <string name="help_lsposed">Включите модуль «Hop» в LSPosed. Выберите «Hop Probe» или своё отладочное приложение и перезапустите его. Выберите получателя в настройках Hop через «Приложение».\n\nПолучатель\n%1$s\n\nПоддерживаются провайдеры GPS, Network, Fused и Passive в Android LocationManager (Android 8–16). Статус передачи означает отправку, приём проверяйте в приложении.</string>
+    <string name="help_smali">В режиме Smali используется системный тестовый GPS. Доступ зависит от прошивки и уже установленных модулей. Hop сам не устанавливает патчи. Кнопка «Проверить GPS» в меню проверяет доступ через системную службу без передачи координат. Приложение не меняет параметры разработчика. Перед стартом остановите другие симуляторы GPS. Hop отправляет одну позицию через GPS и, если включён, сетевой источник Android. Тестовые данные могут получать другие приложения. После проверки нажмите «Стоп».</string>
+    <string name="help_common">\n\nКоснитесь карты в нужном месте. Точка останется под пальцем. Нажмите «Старт». Настройки открываются шестерёнкой справа вверху или долгим нажатием на карту или кнопку. Чтобы передвинуть карту, проведите по ней одним или двумя пальцами. Для изменения масштаба сведите или разведите пальцы.\n\nДля смены метода остановите передачу и откройте «Метод». В разделе «Оформление» доступно 7 тем карты: Hop, Anchor, Stroke, Mirage (тёмная OLED), Shift, Moss и Flip. В режиме «Маршрут» сбоку доступны быстрые кнопки: скорость, добавление и удаление точек, цикл, пауза и импорт/экспорт GPX.\n\nКарта рисуется аппаратно в векторном формате на базе данных OpenStreetMap. Сервер получает IP-адрес и номера видимых участков.</string>
+
+    <!-- Method Dialog -->
+    <string name="method_title">Метод передачи</string>
+    <string name="method_subtitle">Выберите источник координат</string>
+    <string name="method_smali_sub">Системный тестовый GPS Android</string>
+    <string name="method_lsposed_sub">Отладочное приложение · %1$s</string>
+    <string name="method_stop_first">Сначала нажмите «Стоп», затем смените метод.</string>
+    <string name="method_lsposed_sub_title">Модуль для отладочной сборки</string>
+    <string name="method_lsposed_guide">В LSPosed включите модуль «Hop» для «Hop Probe» или своего отладочного приложения. Перезапустите получателя.\n\nПолучатель\n%1$s</string>
+    <string name="method_smali_toast">Выбран Smali. Доступ можно проверить в настройках Hop.</string>
+
+    <!-- Route Options Dialog -->
+    <string name="route_length_sub">Длина: %1$s · %2$d т.</string>
+    <string name="dist_m">%1$d м</string>
+    <string name="dist_km">%1$.2f км</string>
+    <string name="route_add_current">Добавить текущую позицию</string>
+    <string name="route_stop">Остановить маршрут</string>
+    <string name="route_loop">По кругу</string>
+    <string name="route_loop_on">Зацикленный маршрут включён</string>
+    <string name="route_loop_off">Замкнуть последнюю точку с первой</string>
+    <string name="route_reverse">Обратить маршрут</string>
+    <string name="route_import_gpx">Импорт GPX</string>
+    <string name="route_export_gpx">Экспорт GPX</string>
+    <string name="route_clear">Очистить маршрут</string>
+    <string name="route_clear_confirm">Очистить маршрут?</string>
+
+    <!-- Buttons, Confirmations & Toasts -->
+    <string name="btn_apply">Применить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_close">Закрыть</string>
+    <string name="btn_done">Готово</string>
+    <string name="btn_ok_got_it">Понятно</string>
+    <string name="btn_yes">Да</string>
+
+    <string name="confirm_switch_mode">Остановить передачу и сменить режим?</string>
+    <string name="confirm_move_pin">Перенести закреплённую точку сюда?</string>
+    <string name="confirm_replace_route">Заменить маршрут?</string>
+
+    <string name="toast_stop_first">Сначала остановите передачу.</string>
+    <string name="toast_need_two_points">Добавьте две точки.</string>
+    <string name="toast_need_two_different">Добавьте две разные точки или импортируйте GPX.</string>
+    <string name="toast_need_two_different_short">Нужны две разные точки.</string>
+    <string name="toast_max_points">Максимум 5000 точек.</string>
+    <string name="toast_tap_to_add">Отметьте точки на карте. Для меню нажмите шестерёнку.</string>
+    <string name="toast_tap_to_add_manual">Отметьте точки на карте. Для ручного ввода нажмите шестерёнку.</string>
+    <string name="toast_service_failed">Не удалось запустить службу GPS. %1$s</string>
+    <string name="toast_open_manually">Откройте настройки вручную.</string>
+    <string name="toast_enter_number">Введите число.</string>
+    <string name="toast_no_file_manager">Не найден системный файловый менеджер.</string>
+    <string name="toast_route_saved">Маршрут сохранён.</string>
+    <string name="toast_loaded_points">Загружено точек: %1$d</string>
+    <string name="toast_gpx_error">Ошибка GPX. Проверьте файл и количество точек (2–5000).</string>
+    <string name="toast_gps_failed">Не удалось передать GPS. %1$s</string>
+    <string name="toast_check_mock_off">Проверьте отключение тестового GPS в настройках.</string>
+    <string name="toast_default_check_settings">Проверьте настройки.</string>
+
+    <!-- Service & Provider Errors -->
+    <string name="notif_channel_name">Симуляция GPS</string>
+    <string name="notif_title_route">Hop   ·   Маршрут</string>
+    <string name="notif_title_fixed">Hop   ·   Точка закреплена</string>
+    <string name="notif_text_lsposed">LSPosed  ·  %1$s</string>
+    <string name="notif_text_smali">Smali  ·  тестовый GPS Android</string>
+    <string name="notif_action_stop">Остановить</string>
+
+    <string name="err_no_location_service">Нет службы геолокации.</string>
+    <string name="err_enable_location">Включите геолокацию на телефоне.</string>
+    <string name="err_retry_check">Повторите проверку.</string>
+    <string name="err_mock_denied">Android не разрешил создать тестовый источник GPS.</string>
+    <string name="err_remove_temp_failed">Android не удалил временный источник.</string>
+    <string name="err_enable_provider_failed">Не удалось включить тестовый источник %1$s.</string>
+</resources>

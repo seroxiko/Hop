@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a crash, rendering glitch, or unexpected GPS behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug in **Hop**! Please fill out the fields below so we can reproduce and fix it quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: Hop version
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device, Android version & ROM
+      placeholder: "e.g. Pixel 8 / OnePlus 12, Android 15 (OxygenOS / LineageOS / Stock)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Delivery mode
+      options:
+        - Smali (System mock GPS)
+        - LSPosed (Debuggable receiver)
+        - Map / UI / GPX only
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Hop
+        2. Switch to ...
+        3. Tap ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logcat output (optional)
+      description: Paste any relevant `HopMap`, `Hop`, or crash stack traces.
+      render: text

@@ -1,0 +1,25 @@
+<resources>
+    <style name="HopTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FBF5FC</item>
+        <item name="android:colorAccent">#6729C9</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="HopDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/hop_dialog</item>
+        <item name="android:colorAccent">#6424B8</item>
+        <item name="android:textColorPrimary">#21182C</item>
+    </style>
+    <style name="AnchorDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/anchor_dialog</item>
+        <item name="android:colorAccent">#B8340B</item>
+        <item name="android:textColorPrimary">#30251F</item>
+    </style>
+    <style name="MirageDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#00E5B0</item>
+        <item name="android:textColorPrimary">#E6EEF8</item>
+        <item name="android:textColorSecondary">#8EA0B5</item>
+    </style>
+</resources>

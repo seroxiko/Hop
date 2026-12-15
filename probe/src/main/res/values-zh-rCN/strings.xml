@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="probe_header">HOP    /    PROBE</string>
+    <string name="probe_waiting">等待中</string>
+    <string name="probe_waiting_coords">等待定位数据</string>
+    <string name="probe_working">测试 GPS 运行中</string>
+    <string name="probe_info">包名  dev.hop.probe\n来源  LocationManager · GPS\n\n本应用不会请求访问设备的真实位置。</string>
+    <string name="probe_coords_fmt">%1$.6f, %2$.6f\n%3$.1f km/h   ·   %4$.0f°\n已接收定位  %5$d</string>
+    <string name="probe_hint">在 LSPosed 中为“Hop Probe”启用“Hop”并重启该应用，然后在 Hop 中选择 LSPosed 并点击“开始”。</string>
+</resources>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Hop — GPS-Testsimulator für Hop Probe und Debug-Apps (Android 8–16). Wähle LSPosed in den Hop-Einstellungen.</string>
+
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stopp</string>
+    <string name="action_cd">%1$s. Gedrückt halten für Menü</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="credit_cd">© OpenStreetMap-Mitwirkende. Nutzungsbedingungen</string>
+    <string name="map_cd">OpenStreetMap. Tippen zum Auswählen, mit einem oder zwei Fingern verschieben. Gedrückt halten für Menü.</string>
+
+    <string name="map_loading">Karte wird geladen…</string>
+    <string name="map_loading_osm">OpenStreetMap wird geladen…</string>
+    <string name="map_updating">Karte wird aktualisiert…</string>
+    <string name="map_retry_keyword">wiederholen</string>
+    <string name="map_unavailable_retry">Karte nicht verfügbar · wiederholen</string>
+    <string name="map_update_retry">Kartenupdate · wiederholen</string>
+
+    <string name="rail_speed_cd">Geschwindigkeit: %1$s km/h. Tippen zum Wechseln, halten zum Bearbeiten</string>
+    <string name="rail_add_cd">Routenpunkte hinzufügen</string>
+    <string name="rail_done_cd">Punkte hinzufügen beenden</string>
+    <string name="rail_undo_cd">Letzten Punkt entfernen. Halten zum Löschen der Route</string>
+    <string name="rail_loop_cd">Route wiederholen</string>
+    <string name="rail_play_cd">Routenvorschau</string>
+    <string name="rail_pause_cd">Pause</string>
+    <string name="rail_resume_cd">Fortsetzen</string>
+    <string name="rail_import_cd">GPX-Route laden</string>
+    <string name="rail_export_cd">GPX-Route speichern</string>
+
+    <string name="theme_hop_sub">Flieder-Pop</string>
+    <string name="theme_anchor_sub">Warmes Pergament</string>
+    <string name="theme_stroke_sub">Architektur-Tusche</string>
+    <string name="theme_mirage_sub">Nacht-OLED</string>
+    <string name="theme_shift_sub">Technik-Instrument</string>
+    <string name="theme_moss_sub">Nordischer Atlas</string>
+    <string name="theme_flip_sub">Eis &amp; Verlauf</string>
+
+    <string name="mode_point">Punkt</string>
+    <string name="mode_route">Route</string>
+    <string name="status_idle">Bereit</string>
+    <string name="status_sending">Aktiv · %1$s</string>
+    <string name="status_preview">Routenvorschau</string>
+    <string name="points_short">%1$d Pkt.</string>
+
+    <string name="menu_method">Methode</string>
+    <string name="menu_method_hint_smali">Android-System-Test-GPS</string>
+    <string name="menu_appearance">Design</string>
+    <string name="menu_appearance_sub">%1$d Karten- und UI-Themes</string>
+    <string name="menu_language">Sprache</string>
+    <string name="menu_language_sub">Sprache der Oberfläche</string>
+    <string name="lang_system">Systemstandard</string>
+
+    <string name="menu_to_point">Zurück zum Punkt</string>
+    <string name="menu_to_point_hint">Zu festem Standort wechseln</string>
+    <string name="menu_to_route">Route</string>
+    <string name="menu_to_route_hint">Entlang von Wegpunkten und GPX</string>
+
+    <string name="menu_done">Fertig</string>
+    <string name="menu_done_hint">Wegpunkte setzen beenden</string>
+    <string name="menu_add_points">Punkte hinzufügen</string>
+    <string name="menu_add_points_hint">Auf die Karte tippen</string>
+    <string name="menu_undo_point">Letzten Punkt rückgängig</string>
+
+    <string name="menu_speed">Geschwindigkeit</string>
+    <string name="menu_speed_hint">Routengeschwindigkeit</string>
+    <string name="speed_unit">%1$s km/h</string>
+    <string name="speed_preset">Vorlage %1$d</string>
+    <string name="speed_edit">Geschwindigkeiten ändern</string>
+    <string name="speed_edit_hint">Eigene km/h-Werte festlegen</string>
+    <string name="speed_dialog_title">Geschwindigkeiten, km/h</string>
+    <string name="speed_field_hint">Geschwindigkeit %1$d</string>
+    <string name="speed_range_error">Zulässig sind 0,1 bis 300 km/h.</string>
+
+    <string name="menu_resume">Fortsetzen</string>
+    <string name="menu_pause">Pause</string>
+    <string name="menu_restart_route">Von vorn starten</string>
+    <string name="menu_preview">Vorschau</string>
+
+    <string name="menu_options_gpx">Optionen &amp; GPX</string>
+    <string name="menu_options_gpx_hint">Schleife, Import und Export</string>
+
+    <string name="menu_enter_point">Wegpunkt eingeben</string>
+    <string name="menu_enter_coords">Koordinaten eingeben</string>
+    <string name="coords_title">Koordinaten</string>
+    <string name="coords_add_title">Wegpunkt hinzufügen</string>
+    <string name="lat_label">Breitengrad  −90 … 90</string>
+    <string name="lat_hint">Breitengrad</string>
+    <string name="lon_label">Längengrad  −180 … 180</string>
+    <string name="lon_hint">Längengrad</string>
+    <string name="coords_range_error">Koordinaten außerhalb des gültigen Bereichs.</string>
+
+    <string name="menu_favorites">Favoriten</string>
+    <string name="fav_empty">Keine gespeicherten Orte</string>
+    <string name="fav_count">Gespeichert: %1$d</string>
+    <string name="fav_save">＋   Aktuelle Position speichern</string>
+    <string name="fav_save_hint">Zur Liste hinzufügen</string>
+    <string name="fav_remove">Aktuelle Position entfernen</string>
+    <string name="fav_remove_hint">Aus Favoriten löschen</string>
+    <string name="fav_saved_hint">Gespeicherter Ort</string>
+
+    <string name="menu_center">Auf Marker zentrieren</string>
+
+    <string name="menu_zoom">Kartenmaßstab</string>
+    <string name="zoom_in">Vergrößern</string>
+    <string name="zoom_in_hint">Zoom erhöhen (+1)</string>
+    <string name="zoom_out">Verkleinern</string>
+    <string name="zoom_out_hint">Zoom verringern (−1)</string>
+
+    <string name="menu_target_app">Ziel-App</string>
+    <string name="menu_target_app_hint">Empfänger für LSPosed</string>
+    <string name="target_app_desc">Paketname deiner Debug-App im LSPosed-Bereich</string>
+    <string name="target_app_hint">Paketname</string>
+    <string name="target_choose_probe">„Hop Probe“ wählen</string>
+    <string name="target_invalid_pkg">Paketnamen prüfen.</string>
+
+    <string name="menu_check_gps">GPS prüfen</string>
+    <string name="menu_check_gps_hint">System-Testanbieter prüfen</string>
+    <string name="check_gps_title">GPS-Prüfung</string>
+    <string name="check_gps_running">Sitzung läuft bereits. Zuerst „Stopp“ drücken.</string>
+    <string name="check_gps_ok">Temporärer Testanbieter wurde erstellt, aktiviert und entfernt. Es wurden keine Koordinaten gesendet.</string>
+    <string name="check_gps_unavailable">Prüfung nicht verfügbar.</string>
+    <string name="check_gps_unchanged">Geräteeinstellungen wurden nicht geändert.</string>
+
+    <string name="menu_help">Hilfe</string>
+    <string name="help_title">GPS steuern</string>
+    <string name="help_lsposed">Aktiviere das Modul „Hop“ in LSPosed für „Hop Probe“ oder deine Debug-App und starte sie neu. Wähle das Paket unter „Ziel-App“.\n\nEmpfänger\n%1$s\n\nUnterstützt GPS, Network, Fused und Passive im Android LocationManager (Android 8–16).</string>
+    <string name="help_smali">Der Smali-Modus nutzt den Android-Test-GPS-Anbieter. Stoppe andere GPS-Simulatoren vor dem Start. Hop ändert keine Entwickleroptionen. Tippe danach auf „Stopp“.</string>
+    <string name="help_common">\n\nTippe auf die Karte und drücke „Start“. Einstellungen öffnest du über das Zahnrad oder langes Drücken. Im Routenmodus stehen seitliche Schnellbuttons für Geschwindigkeit, Punkte, Schleife, Pause und GPX bereit.\n\nDie Karte wird per GPU-Vektor-Engine aus OpenStreetMap-Daten gerendert.</string>
+
+    <string name="method_title">Übertragungsmethode</string>
+    <string name="method_subtitle">GPS-Quelle wählen</string>
+    <string name="method_smali_sub">Android-System-Test-GPS</string>
+    <string name="method_lsposed_sub">Debug-App · %1$s</string>
+    <string name="method_stop_first">Zuerst „Stopp“ drücken, dann Methode wechseln.</string>
+    <string name="method_lsposed_sub_title">Modul für Debug-Builds</string>
+    <string name="method_lsposed_guide">Aktiviere das Modul „Hop“ in LSPosed für „Hop Probe“ oder deine Debug-App und starte den Empfänger neu.\n\nEmpfänger\n%1$s</string>
+    <string name="method_smali_toast">Smali gewählt. Zugriff lässt sich in den Einstellungen prüfen.</string>
+
+    <string name="route_length_sub">Länge: %1$s · %2$d Pkt.</string>
+    <string name="dist_m">%1$d m</string>
+    <string name="dist_km">%1$.2f km</string>
+    <string name="route_add_current">Aktuelle Position hinzufügen</string>
+    <string name="route_stop">Route stoppen</string>
+    <string name="route_loop">Schleife</string>
+    <string name="route_loop_on">Endlosschleife aktiv</string>
+    <string name="route_loop_off">Ende mit Start verbinden</string>
+    <string name="route_reverse">Route umkehren</string>
+    <string name="route_import_gpx">GPX importieren</string>
+    <string name="route_export_gpx">GPX exportieren</string>
+    <string name="route_clear">Route löschen</string>
+    <string name="route_clear_confirm">Route löschen?</string>
+
+    <string name="btn_apply">Übernehmen</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_close">Schließen</string>
+    <string name="btn_done">Fertig</string>
+    <string name="btn_ok_got_it">Verstanden</string>
+    <string name="btn_yes">Ja</string>
+
+    <string name="confirm_switch_mode">Übertragung stoppen und Modus wechseln?</string>
+    <string name="confirm_move_pin">Fixierten Punkt hierher verschieben?</string>
+    <string name="confirm_replace_route">Aktuelle Route ersetzen?</string>
+
+    <string name="toast_stop_first">Zuerst Übertragung stoppen.</string>
+    <string name="toast_need_two_points">Mindestens zwei Punkte hinzufügen.</string>
+    <string name="toast_need_two_different">Zwei verschiedene Punkte setzen oder GPX importieren.</string>
+    <string name="toast_need_two_different_short">Zwei verschiedene Punkte erforderlich.</string>
+    <string name="toast_max_points">Maximal 5000 Punkte.</string>
+    <string name="toast_tap_to_add">Punkte auf der Karte antippen. Zahnrad öffnet das Menü.</string>
+    <string name="toast_tap_to_add_manual">Punkte auf der Karte antippen. Menü für manuelle Eingabe.</string>
+    <string name="toast_service_failed">GPS-Dienst konnte nicht gestartet werden. %1$s</string>
+    <string name="toast_open_manually">Einstellungen manuell öffnen.</string>
+    <string name="toast_enter_number">Gültige Zahl eingeben.</string>
+    <string name="toast_no_file_manager">Kein System-Dateimanager gefunden.</string>
+    <string name="toast_route_saved">Route gespeichert.</string>
+    <string name="toast_loaded_points">Geladene Punkte: %1$d</string>
+    <string name="toast_gpx_error">GPX-Fehler. Datei und Punktzahl (2–5000) prüfen.</string>
+    <string name="toast_gps_failed">GPS-Übertragung fehlgeschlagen. %1$s</string>
+    <string name="toast_check_mock_off">Prüfe in den Einstellungen, ob Test-GPS deaktiviert ist.</string>
+    <string name="toast_default_check_settings">Einstellungen prüfen.</string>
+
+    <string name="notif_channel_name">GPS-Simulation</string>
+    <string name="notif_title_route">Hop   ·   Route</string>
+    <string name="notif_title_fixed">Hop   ·   Standort fixiert</string>
+    <string name="notif_text_lsposed">LSPosed  ·  %1$s</string>
+    <string name="notif_text_smali">Smali  ·  Android Test-GPS</string>
+    <string name="notif_action_stop">Stopp</string>
+
+    <string name="err_no_location_service">Standortdienst nicht verfügbar.</string>
+    <string name="err_enable_location">Standort auf dem Gerät aktivieren.</string>
+    <string name="err_retry_check">Prüfung wiederholen.</string>
+    <string name="err_mock_denied">Android hat den Test-GPS-Anbieter verweigert.</string>
+    <string name="err_remove_temp_failed">Temporärer Anbieter wurde nicht entfernt.</string>
+    <string name="err_enable_provider_failed">Testanbieter %1$s konnte nicht aktiviert werden.</string>
+</resources>

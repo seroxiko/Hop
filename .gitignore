@@ -1,0 +1,11 @@
+**/build/
+.gradle/
+.idea/
+local.properties
+*.iml
+*.keystore
+*.jks
+*.log
+map-preview/
+.DS_Store
+Thumbs.db

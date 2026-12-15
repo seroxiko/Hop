@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Hop</string>
+    <string name="xposed_description">Hop — GPS test simulator for Hop Probe and debuggable apps (Android 8–16). Select LSPosed in Hop settings.</string>
+
+    <!-- HUD & Map -->
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_cd">%1$s. Hold to open menu</string>
+    <string name="settings_title">Settings</string>
+    <string name="credit_cd">© OpenStreetMap contributors. Map terms</string>
+    <string name="map_cd">OpenStreetMap. Tap to select, drag with one or two fingers. Hold for menu.</string>
+
+    <string name="map_loading">Loading map…</string>
+    <string name="map_loading_osm">Loading OpenStreetMap…</string>
+    <string name="map_updating">Updating map…</string>
+    <string name="map_retry_keyword">retry</string>
+    <string name="map_unavailable_retry">Map unavailable · retry</string>
+    <string name="map_update_retry">Map update · retry</string>
+
+    <!-- Route Side Rail -->
+    <string name="rail_speed_cd">Speed: %1$s km/h. Tap to cycle, hold to edit</string>
+    <string name="rail_add_cd">Add route points</string>
+    <string name="rail_done_cd">Finish adding points</string>
+    <string name="rail_undo_cd">Delete last point. Hold to clear route</string>
+    <string name="rail_loop_cd">Loop route</string>
+    <string name="rail_play_cd">Preview route</string>
+    <string name="rail_pause_cd">Pause route</string>
+    <string name="rail_resume_cd">Resume route</string>
+    <string name="rail_import_cd">Load GPX route</string>
+    <string name="rail_export_cd">Save GPX route</string>
+
+    <!-- Themes -->
+    <string name="theme_hop_sub">Lilac pop</string>
+    <string name="theme_anchor_sub">Warm parchment</string>
+    <string name="theme_stroke_sub">Architectural ink</string>
+    <string name="theme_mirage_sub">Night OLED</string>
+    <string name="theme_shift_sub">Industrial hardware</string>
+    <string name="theme_moss_sub">Nordic atlas</string>
+    <string name="theme_flip_sub">Ice &amp; gradient</string>
+
+    <!-- Settings & Modes -->
+    <string name="mode_point">Point</string>
+    <string name="mode_route">Route</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_sending">Sending · %1$s</string>
+    <string name="status_preview">Route preview</string>
+    <string name="points_short">%1$d pts</string>
+
+    <string name="menu_method">Method</string>
+    <string name="menu_method_hint_smali">Android system mock GPS</string>
+    <string name="menu_appearance">Appearance</string>
+    <string name="menu_appearance_sub">%1$d map and UI themes</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_language_sub">Interface language</string>
+    <string name="lang_system">System default</string>
+
+    <string name="menu_to_point">Back to point</string>
+    <string name="menu_to_point_hint">Switch to a fixed location</string>
+    <string name="menu_to_route">Route</string>
+    <string name="menu_to_route_hint">Move along waypoints and GPX</string>
+
+    <string name="menu_done">Done</string>
+    <string name="menu_done_hint">Finish placing waypoints</string>
+    <string name="menu_add_points">Add points</string>
+    <string name="menu_add_points_hint">Tap the map to add waypoints</string>
+    <string name="menu_undo_point">Undo last point</string>
+
+    <string name="menu_speed">Speed</string>
+    <string name="menu_speed_hint">Route travel speed</string>
+    <string name="speed_unit">%1$s km/h</string>
+    <string name="speed_preset">Preset %1$d</string>
+    <string name="speed_edit">Edit speeds</string>
+    <string name="speed_edit_hint">Set custom km/h values</string>
+    <string name="speed_dialog_title">Speeds, km/h</string>
+    <string name="speed_field_hint">Speed %1$d</string>
+    <string name="speed_range_error">Allowed range is 0.1 to 300 km/h.</string>
+
+    <string name="menu_resume">Resume</string>
+    <string name="menu_pause">Pause</string>
+    <string name="menu_restart_route">Restart route</string>
+    <string name="menu_preview">Preview</string>
+
+    <string name="menu_options_gpx">Options &amp; GPX</string>
+    <string name="menu_options_gpx_hint">Loop, import and export route</string>
+
+    <string name="menu_enter_point">Enter waypoint</string>
+    <string name="menu_enter_coords">Enter coordinates</string>
+    <string name="coords_title">Coordinates</string>
+    <string name="coords_add_title">Add waypoint</string>
+    <string name="lat_label">Latitude  −90 … 90</string>
+    <string name="lat_hint">Latitude</string>
+    <string name="lon_label">Longitude  −180 … 180</string>
+    <string name="lon_hint">Longitude</string>
+    <string name="coords_range_error">Coordinates out of range.</string>
+
+    <string name="menu_favorites">Favorites</string>
+    <string name="fav_empty">No saved locations</string>
+    <string name="fav_count">Saved: %1$d</string>
+    <string name="fav_save">＋   Save current position</string>
+    <string name="fav_save_hint">Add current point to list</string>
+    <string name="fav_remove">Remove current position</string>
+    <string name="fav_remove_hint">Delete from favorites</string>
+    <string name="fav_saved_hint">Saved location</string>
+
+    <string name="menu_center">Center on marker</string>
+
+    <string name="menu_zoom">Map zoom</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_in_hint">Increase zoom (+1)</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="zoom_out_hint">Decrease zoom (−1)</string>
+
+    <string name="menu_target_app">Target app</string>
+    <string name="menu_target_app_hint">Receiver package for LSPosed</string>
+    <string name="target_app_desc">Package name of your debuggable build enabled in LSPosed scope</string>
+    <string name="target_app_hint">Package name</string>
+    <string name="target_choose_probe">Select “Hop Probe”</string>
+    <string name="target_invalid_pkg">Check package name format.</string>
+
+    <string name="menu_check_gps">Check GPS</string>
+    <string name="menu_check_gps_hint">Test system mock provider</string>
+    <string name="check_gps_title">GPS Check</string>
+    <string name="check_gps_running">A session is already active. Tap “Stop” first to test again.</string>
+    <string name="check_gps_ok">A temporary test provider was created, enabled and removed. You can start sending with your current phone settings. No coordinates were transmitted.</string>
+    <string name="check_gps_unavailable">Check unavailable.</string>
+    <string name="check_gps_unchanged">Phone settings were not changed.</string>
+
+    <string name="menu_help">How to use</string>
+    <string name="help_title">How to control GPS</string>
+    <string name="help_lsposed">Enable the “Hop” module in LSPosed for “Hop Probe” or your debuggable app and restart the receiver. Choose the package in Hop settings under “Target app”.\n\nReceiver\n%1$s\n\nSupports GPS, Network, Fused and Passive providers in Android LocationManager (Android 8–16). Active status means sending; verify reception in the target app.</string>
+    <string name="help_smali">Smali mode uses Android\'s system mock GPS provider. Access depends on your ROM and installed patches. Hop does not install patches or alter developer options. Stop other GPS simulators before starting. Hop sends identical fixes to GPS and, if enabled, Android\'s network provider. Tap “Stop” when finished.</string>
+    <string name="help_common">\n\nTap the map to place the marker and press “Start”. Open Settings via the top-right gear button or by long-pressing the map or Start/Stop button. Pan with one or two fingers and pinch to zoom.\n\nTo switch delivery methods, stop transmission and open “Method”. “Appearance” offers 7 map themes including dark OLED Mirage. In “Route” mode, quick side buttons let you cycle speed, add/undo points, toggle loop, pause, and import/export GPX.\n\nThe map is GPU vector-rendered using OpenStreetMap data. The tile server receives your IP address and visible tile coordinates.</string>
+
+    <!-- Method Dialog -->
+    <string name="method_title">Delivery method</string>
+    <string name="method_subtitle">Choose how fixes are delivered</string>
+    <string name="method_smali_sub">Android system mock GPS provider</string>
+    <string name="method_lsposed_sub">Debuggable app · %1$s</string>
+    <string name="method_stop_first">Tap “Stop” first, then switch method.</string>
+    <string name="method_lsposed_sub_title">Module for debuggable builds</string>
+    <string name="method_lsposed_guide">Enable the “Hop” module in LSPosed for “Hop Probe” or your debuggable app, then restart the receiver.\n\nReceiver\n%1$s</string>
+    <string name="method_smali_toast">Smali selected. You can test access in Hop settings.</string>
+
+    <!-- Route Options Dialog -->
+    <string name="route_length_sub">Length: %1$s · %2$d pts</string>
+    <string name="dist_m">%1$d m</string>
+    <string name="dist_km">%1$.2f km</string>
+    <string name="route_add_current">Add current position</string>
+    <string name="route_stop">Stop route</string>
+    <string name="route_loop">Loop</string>
+    <string name="route_loop_on">Looped playback enabled</string>
+    <string name="route_loop_off">Connect last point back to start</string>
+    <string name="route_reverse">Reverse route</string>
+    <string name="route_import_gpx">Import GPX</string>
+    <string name="route_export_gpx">Export GPX</string>
+    <string name="route_clear">Clear route</string>
+    <string name="route_clear_confirm">Clear route?</string>
+
+    <!-- Buttons, Confirmations & Toasts -->
+    <string name="btn_apply">Apply</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_ok_got_it">Got it</string>
+    <string name="btn_yes">Yes</string>
+
+    <string name="confirm_switch_mode">Stop transmission and switch mode?</string>
+    <string name="confirm_move_pin">Move the pinned location here?</string>
+    <string name="confirm_replace_route">Replace current route?</string>
+
+    <string name="toast_stop_first">Stop transmission first.</string>
+    <string name="toast_need_two_points">Add two points first.</string>
+    <string name="toast_need_two_different">Add two different points or import a GPX file.</string>
+    <string name="toast_need_two_different_short">At least two different points are required.</string>
+    <string name="toast_max_points">Maximum 5000 points.</string>
+    <string name="toast_tap_to_add">Tap the map to add waypoints. Use the gear icon for settings.</string>
+    <string name="toast_tap_to_add_manual">Tap the map to add waypoints. Open settings for manual entry.</string>
+    <string name="toast_service_failed">Failed to start GPS service. %1$s</string>
+    <string name="toast_open_manually">Open settings manually.</string>
+    <string name="toast_enter_number">Enter a valid number.</string>
+    <string name="toast_no_file_manager">System file manager not found.</string>
+    <string name="toast_route_saved">Route saved.</string>
+    <string name="toast_loaded_points">Loaded points: %1$d</string>
+    <string name="toast_gpx_error">GPX error. Check the file and point count (2–5000).</string>
+    <string name="toast_gps_failed">Failed to send GPS. %1$s</string>
+    <string name="toast_check_mock_off">Verify mock GPS is disabled in system settings.</string>
+    <string name="toast_default_check_settings">Check your settings.</string>
+
+    <!-- Service & Provider Errors -->
+    <string name="notif_channel_name">GPS Simulation</string>
+    <string name="notif_title_route">Hop   ·   Route</string>
+    <string name="notif_title_fixed">Hop   ·   Location pinned</string>
+    <string name="notif_text_lsposed">LSPosed  ·  %1$s</string>
+    <string name="notif_text_smali">Smali  ·  Android mock GPS</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="err_no_location_service">Location service unavailable.</string>
+    <string name="err_enable_location">Enable location on your phone.</string>
+    <string name="err_retry_check">Please retry the check.</string>
+    <string name="err_mock_denied">Android denied creating a mock GPS provider.</string>
+    <string name="err_remove_temp_failed">Android did not remove the temporary provider.</string>
+    <string name="err_enable_provider_failed">Failed to enable test provider %1$s.</string>
+</resources>

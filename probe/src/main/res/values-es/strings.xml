@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="probe_header">HOP    /    PROBE</string>
+    <string name="probe_waiting">Esperando</string>
+    <string name="probe_waiting_coords">Esperando coordenadas</string>
+    <string name="probe_working">GPS de prueba activo</string>
+    <string name="probe_info">Paquete  dev.hop.probe\nFuente  LocationManager · GPS\n\nEsta app nunca solicita acceso a la ubicación real del dispositivo.</string>
+    <string name="probe_coords_fmt">%1$.6f, %2$.6f\n%3$.1f km/h   ·   %4$.0f°\nLecturas recibidas  %5$d</string>
+    <string name="probe_hint">En LSPosed, activa «Hop» para «Hop Probe» y reiníciala. Luego selecciona LSPosed en Hop y pulsa «Iniciar».</string>
+</resources>

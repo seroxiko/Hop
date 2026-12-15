@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="probe_waiting">Ожидание</string>
+    <string name="probe_waiting_coords">Ожидание координат</string>
+    <string name="probe_working">Тестовый GPS работает</string>
+    <string name="probe_info">Пакет  dev.hop.probe\nИсточник  LocationManager · GPS\n\nПриложение не запрашивает доступ к реальным координатам.</string>
+    <string name="probe_coords_fmt">%1$.6f, %2$.6f\n%3$.1f км/ч   ·   %4$.0f°\nЗапросов с данными  %5$d</string>
+    <string name="probe_hint">В LSPosed выберите «Hop Probe» и перезапустите её. Затем в Hop выберите метод LSPosed и нажмите «Старт».</string>
+</resources>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Hop — 面向 Hop Probe 与可调试应用的 GPS 测试模拟器（Android 8–16）。请在 Hop 设置中选择 LSPosed。</string>
+
+    <string name="action_start">开始</string>
+    <string name="action_stop">停止</string>
+    <string name="action_cd">%1$s。长按打开菜单</string>
+    <string name="settings_title">设置</string>
+    <string name="credit_cd">© OpenStreetMap 贡献者。地图条款</string>
+    <string name="map_cd">OpenStreetMap。点击选择位置，单指或双指拖动，长按打开菜单。</string>
+
+    <string name="map_loading">正在加载地图…</string>
+    <string name="map_loading_osm">正在加载 OpenStreetMap…</string>
+    <string name="map_updating">正在更新地图…</string>
+    <string name="map_retry_keyword">重试</string>
+    <string name="map_unavailable_retry">地图不可用 · 重试</string>
+    <string name="map_update_retry">地图更新失败 · 重试</string>
+
+    <string name="rail_speed_cd">速度：%1$s km/h。点击切换，长按编辑</string>
+    <string name="rail_add_cd">添加路线点</string>
+    <string name="rail_done_cd">完成添加路线点</string>
+    <string name="rail_undo_cd">删除上一个点，长按清空路线</string>
+    <string name="rail_loop_cd">循环路线</string>
+    <string name="rail_play_cd">预览路线</string>
+    <string name="rail_pause_cd">暂停</string>
+    <string name="rail_resume_cd">继续</string>
+    <string name="rail_import_cd">导入 GPX 路线</string>
+    <string name="rail_export_cd">导出 GPX 路线</string>
+
+    <string name="theme_hop_sub">丁香波普</string>
+    <string name="theme_anchor_sub">暖色羊皮纸</string>
+    <string name="theme_stroke_sub">建筑墨线</string>
+    <string name="theme_mirage_sub">暗黑 OLED</string>
+    <string name="theme_shift_sub">工业仪表</string>
+    <string name="theme_moss_sub">北欧地图集</string>
+    <string name="theme_flip_sub">冰白渐变</string>
+
+    <string name="mode_point">定点</string>
+    <string name="mode_route">路线</string>
+    <string name="status_idle">待机</string>
+    <string name="status_sending">发送中 · %1$s</string>
+    <string name="status_preview">路线预览</string>
+    <string name="points_short">%1$d 个点</string>
+
+    <string name="menu_method">定位方式</string>
+    <string name="menu_method_hint_smali">Android 系统模拟 GPS</string>
+    <string name="menu_appearance">外观主题</string>
+    <string name="menu_appearance_sub">%1$d 套地图与界面主题</string>
+    <string name="menu_language">语言</string>
+    <string name="menu_language_sub">界面显示语言</string>
+    <string name="lang_system">跟随系统</string>
+
+    <string name="menu_to_point">返回定点模式</string>
+    <string name="menu_to_point_hint">切换为固定坐标</string>
+    <string name="menu_to_route">路线模式</string>
+    <string name="menu_to_route_hint">沿路径点或 GPX 移动</string>
+
+    <string name="menu_done">完成</string>
+    <string name="menu_done_hint">结束添加路径点</string>
+    <string name="menu_add_points">添加路径点</string>
+    <string name="menu_add_points_hint">点击地图添加点位</string>
+    <string name="menu_undo_point">撤销上一个点</string>
+
+    <string name="menu_speed">速度</string>
+    <string name="menu_speed_hint">路线移动速度</string>
+    <string name="speed_unit">%1$s km/h</string>
+    <string name="speed_preset">预设 %1$d</string>
+    <string name="speed_edit">修改速度预设</string>
+    <string name="speed_edit_hint">自定义 km/h 数值</string>
+    <string name="speed_dialog_title">速度预设 (km/h)</string>
+    <string name="speed_field_hint">速度 %1$d</string>
+    <string name="speed_range_error">允许范围为 0.1 至 300 km/h。</string>
+
+    <string name="menu_resume">继续</string>
+    <string name="menu_pause">暂停</string>
+    <string name="menu_restart_route">从头开始</string>
+    <string name="menu_preview">预览</string>
+
+    <string name="menu_options_gpx">选项与 GPX</string>
+    <string name="menu_options_gpx_hint">循环、导入与导出路线</string>
+
+    <string name="menu_enter_point">输入路径点</string>
+    <string name="menu_enter_coords">输入坐标</string>
+    <string name="coords_title">坐标</string>
+    <string name="coords_add_title">添加路径点</string>
+    <string name="lat_label">纬度  −90 … 90</string>
+    <string name="lat_hint">纬度</string>
+    <string name="lon_label">经度  −180 … 180</string>
+    <string name="lon_hint">经度</string>
+    <string name="coords_range_error">坐标超出范围。</string>
+
+    <string name="menu_favorites">收藏夹</string>
+    <string name="fav_empty">暂无收藏</string>
+    <string name="fav_count">共 %1$d 个点</string>
+    <string name="fav_save">＋   保存当前位置</string>
+    <string name="fav_save_hint">添加到收藏列表</string>
+    <string name="fav_remove">移除当前位置</string>
+    <string name="fav_remove_hint">从收藏夹删除</string>
+    <string name="fav_saved_hint">已保存位置</string>
+
+    <string name="menu_center">定位到标记</string>
+
+    <string name="menu_zoom">地图缩放</string>
+    <string name="zoom_in">放大</string>
+    <string name="zoom_in_hint">增大缩放级别 (+1)</string>
+    <string name="zoom_out">缩小</string>
+    <string name="zoom_out_hint">减小缩放级别 (−1)</string>
+
+    <string name="menu_target_app">目标应用</string>
+    <string name="menu_target_app_hint">LSPosed 接收包名</string>
+    <string name="target_app_desc">在 LSPosed 作用域中启用的可调试应用包名</string>
+    <string name="target_app_hint">包名</string>
+    <string name="target_choose_probe">选择 “Hop Probe”</string>
+    <string name="target_invalid_pkg">请检查包名格式。</string>
+
+    <string name="menu_check_gps">检测 GPS</string>
+    <string name="menu_check_gps_hint">测试系统模拟源权限</string>
+    <string name="check_gps_title">GPS 检测</string>
+    <string name="check_gps_running">模拟正在运行，请先点击“停止”。</string>
+    <string name="check_gps_ok">已创建、启用并移除临时测试源，当前设备设置可正常启动，未发送任何坐标。</string>
+    <string name="check_gps_unavailable">无法检测。</string>
+    <string name="check_gps_unchanged">未修改系统设置。</string>
+
+    <string name="menu_help">使用说明</string>
+    <string name="help_title">使用指南</string>
+    <string name="help_lsposed">在 LSPosed 中为“Hop Probe”或你的可调试应用启用“Hop”模块并重启目标应用。在“目标应用”中填写包名。\n\n接收包名\n%1$s\n\n支持 Android LocationManager 的 GPS、Network、Fused 与 Passive 提供程序（Android 8–16）。</string>
+    <string name="help_smali">Smali 模式使用 Android 系统模拟位置提供程序。开始前请停止其他定位模拟应用。Hop 不会修改开发者选项，使用完毕请点击“停止”。</string>
+    <string name="help_common">\n\n点击地图选择坐标并按“开始”。点击右上角齿轮或长按地图打开设置。在路线模式下，右侧快捷栏支持切换速度、添加/撤销点位、循环、暂停及导入/导出 GPX。\n\n地图基于 OpenStreetMap 数据由 GPU 实时矢量渲染。</string>
+
+    <string name="method_title">定位方式</string>
+    <string name="method_subtitle">选择坐标传递方式</string>
+    <string name="method_smali_sub">Android 系统模拟 GPS</string>
+    <string name="method_lsposed_sub">可调试应用 · %1$s</string>
+    <string name="method_stop_first">请先点击“停止”，再切换方式。</string>
+    <string name="method_lsposed_sub_title">面向可调试版本的模块</string>
+    <string name="method_lsposed_guide">请在 LSPosed 中为“Hop Probe”或你的可调试应用启用“Hop”模块，然后重启目标应用。\n\n接收包名\n%1$s</string>
+    <string name="method_smali_toast">已选择 Smali，可在设置中检测权限。</string>
+
+    <string name="route_length_sub">长度：%1$s · %2$d 个点</string>
+    <string name="dist_m">%1$d 米</string>
+    <string name="dist_km">%1$.2f 公里</string>
+    <string name="route_add_current">添加当前位置</string>
+    <string name="route_stop">停止路线</string>
+    <string name="route_loop">循环播放</string>
+    <string name="route_loop_on">已开启首尾循环</string>
+    <string name="route_loop_off">将终点连接回起点</string>
+    <string name="route_reverse">反转路线</string>
+    <string name="route_import_gpx">导入 GPX</string>
+    <string name="route_export_gpx">导出 GPX</string>
+    <string name="route_clear">清空路线</string>
+    <string name="route_clear_confirm">确定清空路线？</string>
+
+    <string name="btn_apply">应用</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_close">关闭</string>
+    <string name="btn_done">完成</string>
+    <string name="btn_ok_got_it">知道了</string>
+    <string name="btn_yes">是</string>
+
+    <string name="confirm_switch_mode">停止发送并切换模式？</string>
+    <string name="confirm_move_pin">将固定位置移动到此处？</string>
+    <string name="confirm_replace_route">替换当前路线？</string>
+
+    <string name="toast_stop_first">请先停止发送。</string>
+    <string name="toast_need_two_points">请先添加至少两个点。</string>
+    <string name="toast_need_two_different">请添加两个不同的点或导入 GPX 文件。</string>
+    <string name="toast_need_two_different_short">需要至少两个不同的点。</string>
+    <string name="toast_max_points">最多支持 5000 个点。</string>
+    <string name="toast_tap_to_add">点击地图标记路线点，点击齿轮打开设置。</string>
+    <string name="toast_tap_to_add_manual">点击地图添加路线点，可在设置中手动输入。</string>
+    <string name="toast_service_failed">无法启动 GPS 服务。%1$s</string>
+    <string name="toast_open_manually">请手动打开设置。</string>
+    <string name="toast_enter_number">请输入有效数字。</string>
+    <string name="toast_no_file_manager">未找到系统文件管理器。</string>
+    <string name="toast_route_saved">路线已保存。</string>
+    <string name="toast_loaded_points">已加载 %1$d 个点</string>
+    <string name="toast_gpx_error">GPX 错误，请检查文件及点位数量（2–5000）。</string>
+    <string name="toast_gps_failed">无法发送 GPS。%1$s</string>
+    <string name="toast_check_mock_off">请检查系统设置中模拟 GPS 是否已关闭。</string>
+    <string name="toast_default_check_settings">请检查设置。</string>
+
+    <string name="notif_channel_name">GPS 模拟</string>
+    <string name="notif_title_route">Hop   ·   路线模式</string>
+    <string name="notif_title_fixed">Hop   ·   位置已固定</string>
+    <string name="notif_text_lsposed">LSPosed  ·  %1$s</string>
+    <string name="notif_text_smali">Smali  ·  Android 模拟 GPS</string>
+    <string name="notif_action_stop">停止</string>
+
+    <string name="err_no_location_service">定位服务不可用。</string>
+    <string name="err_enable_location">请在手机上开启定位服务。</string>
+    <string name="err_retry_check">请重试检测。</string>
+    <string name="err_mock_denied">Android 拒绝创建模拟 GPS 提供程序。</string>
+    <string name="err_remove_temp_failed">Android 未移除临时提供程序。</string>
+    <string name="err_enable_provider_failed">无法启用测试提供程序 %1$s。</string>
+</resources>

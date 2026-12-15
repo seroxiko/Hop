@@ -1,6 +1,8 @@
 <div align="center">
 
-# Hop
+<h1>
+  <img src="docs/icon.svg" width="44" height="44" align="absmiddle" alt="Hop icon" />&nbsp; Hop
+</h1>
 
 **Privacy-first Android GPS test simulator & GPX route player with a 60/120 fps GPU vector map**
 

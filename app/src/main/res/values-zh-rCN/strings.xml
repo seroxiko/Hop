@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposed_description">Hop — 面向可调试应用的 GPS 测试模拟器（Android 8–16）。请在 Hop 设置中选择 LSPosed。</string>
+    <string name="xposed_description">Hop — 面向可调试应用的 GPS 测试模拟器（Android 8–17）。请在 Hop 设置中选择 LSPosed。</string>
 
     <string name="action_start">开始</string>
     <string name="action_stop">停止</string>
@@ -49,6 +49,19 @@
     <string name="menu_language">语言</string>
     <string name="menu_language_sub">界面显示语言</string>
     <string name="lang_system">跟随系统</string>
+
+    <string name="menu_interval">更新间隔</string>
+    <string name="menu_interval_hint">GPS 发送频率（毫秒）</string>
+    <string name="interval_unit">%1$d ms</string>
+    <string name="interval_default">默认</string>
+    <string name="interval_custom">自定义数值…</string>
+    <string name="interval_custom_hint">输入 %1$d–%2$d ms</string>
+    <string name="interval_dialog_title">更新间隔（ms）</string>
+    <string name="interval_field_hint">毫秒</string>
+    <string name="interval_range_error">允许范围为 %1$d 至 %2$d ms。</string>
+
+    <string name="menu_star_title">在 GitHub 点亮 Star</string>
+    <string name="menu_star_hint">喜欢 Hop？欢迎给项目点一颗 ★</string>
 
     <string name="menu_to_point">返回定点模式</string>
     <string name="menu_to_point_hint">切换为固定坐标</string>
@@ -122,7 +135,7 @@
 
     <string name="menu_help">使用说明</string>
     <string name="help_title">使用指南</string>
-    <string name="help_lsposed">在 LSPosed 中为你的可调试应用启用“Hop”模块并重启目标应用。在“目标应用”中填写包名。\n\n接收包名\n%1$s\n\n支持 Android LocationManager 的 GPS、Network、Fused 与 Passive 提供程序（Android 8–16）。</string>
+    <string name="help_lsposed">在 LSPosed 中为你的可调试应用启用“Hop”模块并重启目标应用。在“目标应用”中填写包名。\n\n接收包名\n%1$s\n\n支持 Android LocationManager 的 GPS、Network、Fused 与 Passive 提供程序（Android 8–17）。</string>
     <string name="help_smali">Smali 模式使用 Android 系统模拟位置提供程序。开始前请停止其他定位模拟应用。Hop 不会修改开发者选项，使用完毕请点击“停止”。</string>
     <string name="help_common">\n\n点击地图选择坐标并按“开始”。点击右上角齿轮或长按地图打开设置。在路线模式下，右侧快捷栏支持切换速度、添加/撤销点位、循环、暂停及导入/导出 GPX。\n\n地图基于 OpenStreetMap 数据由 GPU 实时矢量渲染。</string>
 

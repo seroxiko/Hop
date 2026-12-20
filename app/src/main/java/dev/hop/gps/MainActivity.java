@@ -50,6 +50,7 @@ public final class MainActivity extends Activity {
         screen.addView(hud,new FrameLayout.LayoutParams(FULL,FULL));
         applySystemBars(atlas.style());
         hud.settings.setOnClickListener(v->menu());
+        hud.routeToggle.setOnClickListener(v->switchMode(!m.routeMode));
         start=hud.action;
         start.setOnClickListener(v->toggle());
         start.setOnLongClickListener(v->{menu();return true;});
@@ -106,8 +107,10 @@ public final class MainActivity extends Activity {
     private void applySystemBars(MapStyle style){
         Window win=getWindow();
         boolean dark=style.dark;
-        win.setStatusBarColor(dark?0x440d1117:0x24ffffff);
-        win.setNavigationBarColor(dark?0x440d1117:(Build.VERSION.SDK_INT>=27?0x24ffffff:0x66000000));
+        if(Build.VERSION.SDK_INT<35){
+            win.setStatusBarColor(dark?0x440d1117:0x24ffffff);
+            win.setNavigationBarColor(dark?0x440d1117:(Build.VERSION.SDK_INT>=27?0x24ffffff:0x66000000));
+        }
         if(Build.VERSION.SDK_INT>=30){
             win.setDecorFitsSystemWindows(false);
             WindowInsetsController controller=win.getDecorView().getWindowInsetsController();
@@ -198,6 +201,7 @@ public final class MainActivity extends Activity {
         rows.add(new SettingsUi.Row(getString(R.string.menu_method),State.scoped()?State.target:getString(R.string.menu_method_hint_smali),State.method.label,SettingsUi.Icon.METHOD,this::chooseMethod));
         rows.add(new SettingsUi.Row(getString(R.string.menu_appearance),style.subtitle(this),style.label,SettingsUi.Icon.THEME,this::appearance));
         rows.add(new SettingsUi.Row(getString(R.string.menu_language),getString(R.string.menu_language_sub),AppLocale.read(State.prefs).label(this),SettingsUi.Icon.LANGUAGE,this::chooseLanguage));
+        rows.add(new SettingsUi.Row(getString(R.string.menu_interval),getString(R.string.menu_interval_hint),getString(R.string.interval_unit,State.intervalMs),SettingsUi.Icon.INTERVAL,this::intervals));
         rows.add(new SettingsUi.Row(
                 getString(m.routeMode?R.string.menu_to_point:R.string.menu_to_route),
                 getString(m.routeMode?R.string.menu_to_point_hint:R.string.menu_to_route_hint),
@@ -240,6 +244,8 @@ public final class MainActivity extends Activity {
         else
             rows.add(new SettingsUi.Row(getString(R.string.menu_check_gps),getString(R.string.menu_check_gps_hint),null,SettingsUi.Icon.CHECK,this::settings));
         rows.add(new SettingsUi.Row(getString(R.string.menu_help),null,null,SettingsUi.Icon.HELP,this::help));
+        rows.add(new SettingsUi.Row(getString(R.string.menu_star_title),getString(R.string.menu_star_hint),"★ GitHub",SettingsUi.Icon.STAR,
+                ()->open(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/seroxiko/Hop")))));
 
         showDialog(dialogBuilder()
                 .setCustomTitle(SettingsUi.header(this,style,getString(R.string.settings_title),subtitle,State.running))
@@ -258,6 +264,36 @@ public final class MainActivity extends Activity {
                     if(i==3)speedDialog();
                     else{m.speedIndex=i;State.save();}
                 }).setNegativeButton(R.string.btn_close,null));
+    }
+    private void intervals(){
+        MapStyle style=atlas.style();
+        int[] presets={100,250,500,1000};
+        int selected=4;
+        SettingsUi.Choice[] options=new SettingsUi.Choice[5];
+        for(int i=0;i<presets.length;i++){
+            if(State.intervalMs==presets[i])selected=i;
+            String sub=presets[i]==State.DEFAULT_INTERVAL_MS?getString(R.string.interval_default):null;
+            options[i]=new SettingsUi.Choice(getString(R.string.interval_unit,presets[i]),sub);
+        }
+        options[4]=new SettingsUi.Choice(getString(R.string.interval_custom),getString(R.string.interval_custom_hint,State.MIN_INTERVAL_MS,State.MAX_INTERVAL_MS));
+        showDialog(dialogBuilder()
+                .setCustomTitle(SettingsUi.header(this,style,getString(R.string.menu_interval),getString(R.string.menu_interval_hint),false))
+                .setSingleChoiceItems(SettingsUi.choiceAdapter(this,style,options,selected),selected,(d,i)->{
+                    d.dismiss();
+                    if(i==4)intervalDialog();
+                    else{State.intervalMs=presets[i];State.save();}
+                }).setNegativeButton(R.string.btn_close,null));
+    }
+    private void intervalDialog(){
+        LinearLayout box=form();
+        EditText field=field(box,getString(R.string.interval_field_hint),String.valueOf(State.intervalMs),true);
+        field.setInputType(InputType.TYPE_CLASS_NUMBER);
+        formDialog(getString(R.string.interval_dialog_title),box,()->{
+            int val=Integer.parseInt(field.getText().toString().trim());
+            if(val<State.MIN_INTERVAL_MS || val>State.MAX_INTERVAL_MS)
+                throw new IllegalArgumentException(getString(R.string.interval_range_error,State.MIN_INTERVAL_MS,State.MAX_INTERVAL_MS));
+            State.intervalMs=val;
+        });
     }
     @Override public void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);atlas.save(b);atlas.onSaveInstanceState(b);b.putBoolean("editing",editing);b.putBoolean("routeMode",m.routeMode);

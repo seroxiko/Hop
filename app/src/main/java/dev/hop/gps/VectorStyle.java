@@ -336,10 +336,10 @@ final class VectorStyle {
                     get("name"), FONT_BOLD,
                     interp(1.0, 11, 10.5, 14, 12.2, 17, 14.0), c.streetText, c.halo, 1.8, 280));
 
-            layers.put(pointLabel("label-transit-station", "public_transport", 13, 24,
+            layers.put(pointLabel("label-transit-station", "public_transport", 12, 24,
                     all(has("name"), in("kind", "station", "halt", "aerodrome")),
                     get("name"), FONT_BOLD,
-                    interp(1.0, 13, 11.0, 16, 12.8), c.transitText, c.halo, 1.8, 0, 6));
+                    interp(1.0, 12, 10.5, 16, 12.8), c.transitText, c.halo, 1.8, 1.15, 6));
 
             layers.put(pointLabel("label-place-local", "place_labels", 12, 18,
                     all(has("name"), in("kind", "neighbourhood", "quarter", "hamlet")),

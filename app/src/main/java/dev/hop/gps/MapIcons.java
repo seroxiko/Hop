@@ -155,4 +155,29 @@ final class MapIcons {
         c.restore();
         return bmp;
     }
+
+    /** Crisp 4x white geometric 'M' emblem rendered atop line-colored metro station circles. */
+    static Bitmap metroGlyph() {
+        int px = Math.round(18 * SCALE);
+        Bitmap bmp = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888);
+        bmp.setDensity(DENSITY_DPI);
+        Canvas c = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setColor(0xffffffff);
+        p.setStrokeWidth(2.1f * SCALE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+
+        float cx = px * 0.5f;
+        float cy = px * 0.5f;
+        Path m = new Path();
+        m.moveTo(cx - 4.8f * SCALE, cy + 3.8f * SCALE);
+        m.lineTo(cx - 3.6f * SCALE, cy - 3.6f * SCALE);
+        m.lineTo(cx, cy + 1.4f * SCALE);
+        m.lineTo(cx + 3.6f * SCALE, cy - 3.6f * SCALE);
+        m.lineTo(cx + 4.8f * SCALE, cy + 3.8f * SCALE);
+        c.drawPath(m, p);
+        return bmp;
+    }
 }

@@ -15,8 +15,8 @@ import static dev.hop.gps.Ui.*;
 /** Theme-aware custom dialogs, vector icon badges, and mini map-palette theme picker. */
 final class SettingsUi {
     enum Icon {
-        METHOD, THEME, LANGUAGE, ROUTE, POINT, ADD, UNDO, SPEED, PLAY, PAUSE,
-        OPTIONS, COORDS, FAVORITE, CENTER, ZOOM, CHECK, APP, HELP
+        METHOD, THEME, LANGUAGE, INTERVAL, ROUTE, POINT, ADD, UNDO, SPEED, PLAY, PAUSE,
+        OPTIONS, COORDS, FAVORITE, CENTER, ZOOM, CHECK, APP, HELP, STAR
     }
 
     static final class Row {
@@ -145,15 +145,25 @@ final class SettingsUi {
         return new ArrayAdapter<Row>(c, 0, rows) {
             @Override public View getView(int position, View reuse, ViewGroup parent) {
                 Row item = getItem(position);
+                boolean isStar = item.icon == Icon.STAR;
+                int rowTint = isStar ? (style.dark ? 0xfffbbf24 : 0xffd97706) : iconTint;
+                int rowBadgeBg = isStar ? withAlpha(0xfff59e0b, style.dark ? 0x30 : 0x22) : badgeBg;
+
                 LinearLayout wrap = box(c, false);
                 wrap.setPadding(dp(c, 10), dp(c, 9), dp(c, 10), dp(c, 9));
                 wrap.setMinimumHeight(dp(c, 52));
                 GradientDrawable mask = bg(c, 0xffffffff, 13);
-                wrap.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), null, mask));
+                if (isStar) {
+                    GradientDrawable starBg = bg(c, withAlpha(0xfff59e0b, style.dark ? 0x1a : 0x14), 13);
+                    starBg.setStroke(Math.max(1, dp(c, 1.0f)), withAlpha(0xfff59e0b, style.dark ? 0x55 : 0x44));
+                    wrap.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), starBg, mask));
+                } else {
+                    wrap.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), null, mask));
+                }
 
                 // Left vector icon badge
                 View iconView = new View(c);
-                iconView.setBackground(new VectorIconBadge(c, item.icon, badgeBg, iconTint));
+                iconView.setBackground(new VectorIconBadge(c, item.icon, rowBadgeBg, rowTint));
                 LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(c, 34), dp(c, 34));
                 ilp.rightMargin = dp(c, 12);
                 wrap.addView(iconView, ilp);
@@ -176,9 +186,9 @@ final class SettingsUi {
 
                 // Right value pill chip
                 if (item.value != null && !item.value.isEmpty()) {
-                    TextView chip = label(c, item.value, 12, style.dark ? style.accent : style.ink, true);
+                    TextView chip = label(c, item.value, 12, isStar ? rowTint : (style.dark ? style.accent : style.ink), true);
                     chip.setPadding(dp(c, 9), dp(c, 4), dp(c, 9), dp(c, 4));
-                    chip.setBackground(bg(c, chipBg, 9));
+                    chip.setBackground(bg(c, isStar ? rowBadgeBg : chipBg, 9));
                     LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     clp.leftMargin = dp(c, 8);
@@ -470,6 +480,11 @@ final class SettingsUi {
                     c.drawOval(cx - 2.8f * u, cy - 5.8f * u, cx + 2.8f * u, cy + 5.8f * u, p);
                     c.drawLine(cx - 5.6f * u, cy, cx + 5.6f * u, cy, p);
                     break;
+                case INTERVAL:
+                    c.drawCircle(cx, cy, 5.6f * u, p);
+                    c.drawLine(cx, cy - 3.4f * u, cx, cy, p);
+                    c.drawLine(cx, cy, cx + 2.8f * u, cy + 1.8f * u, p);
+                    break;
                 case ROUTE:
                     c.drawCircle(cx - 4.5f * u, cy + 4 * u, 1.8f * u, p);
                     c.drawCircle(cx + 4.5f * u, cy - 4 * u, 1.8f * u, p);
@@ -552,6 +567,18 @@ final class SettingsUi {
                 case APP:
                     c.drawRoundRect(cx - 5 * u, cy - 5 * u, cx + 5 * u, cy + 5 * u, 2.2f * u, 2.2f * u, p);
                     c.drawLine(cx - 2 * u, cy, cx + 2 * u, cy, p);
+                    break;
+                case STAR:
+                    for (int i = 0; i < 10; i++) {
+                        double a = Math.toRadians(i * 36 - 90);
+                        float rad = (i % 2 == 0 ? 6.2f : 2.8f) * u;
+                        float x = cx + (float) (Math.cos(a) * rad);
+                        float y = cy + (float) (Math.sin(a) * rad);
+                        if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+                    }
+                    path.close();
+                    p.setStyle(Paint.Style.FILL);
+                    c.drawPath(path, p);
                     break;
                 case HELP:
                 default:

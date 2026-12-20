@@ -4,6 +4,18 @@ All notable changes to **Hop** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-20
+
+### Added
+- **Metro station badges & numbered exits**: Line-colored **`M`** badges for subway stations (`z ≥ 11.5`) and numbered exit circles (`z ≥ 14.5`) fetched from OpenStreetMap Overpass mirrors with 7-day local disk caching (`MetroOverlay`).
+- **Android 17 (API 37) support**: Upgraded `compileSdk` and `targetSdk` to `37`, aligned system bar handling with Android 15–17 edge-to-edge behavior, and updated compatibility strings (`Android 8–17`).
+- **Configurable GPS update interval (ms)**: Added **Update interval** in Settings (`100`, `250`, `500`, `1000 ms` presets plus custom `50–5000 ms` input), persisted across restarts and applied live during active sessions.
+- **Quick Route toggle button**: Added a permanent themed Route/Point switcher directly below the Settings gear button across all 7 themes.
+- **GitHub Star row**: Added a subtle, themed **Star Hop on GitHub** card at the bottom of the Settings menu.
+
+### Fixed
+- **False `Map unavailable · retry` banner on startup**: Ignored canceled in-flight requests caused by initial camera/inset adjustments in `MapNet`, added a 1.6 s debounce, and verified actual rendered map features (`queryRenderedFeatures` + `OnDidFinishRenderingMapListener`) so cached or loading maps never flash a false offline error.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

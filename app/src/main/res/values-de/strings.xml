@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposed_description">Hop — GPS-Testsimulator für Debug-Apps (Android 8–16). Wähle LSPosed in den Hop-Einstellungen.</string>
+    <string name="xposed_description">Hop — GPS-Testsimulator für Debug-Apps (Android 8–17). Wähle LSPosed in den Hop-Einstellungen.</string>
 
     <string name="action_start">Start</string>
     <string name="action_stop">Stopp</string>
@@ -49,6 +49,19 @@
     <string name="menu_language">Sprache</string>
     <string name="menu_language_sub">Sprache der Oberfläche</string>
     <string name="lang_system">Systemstandard</string>
+
+    <string name="menu_interval">Aktualisierungsintervall</string>
+    <string name="menu_interval_hint">GPS-Sendefrequenz (ms)</string>
+    <string name="interval_unit">%1$d ms</string>
+    <string name="interval_default">Standard</string>
+    <string name="interval_custom">Eigener Wert…</string>
+    <string name="interval_custom_hint">%1$d–%2$d ms eingeben</string>
+    <string name="interval_dialog_title">Intervall, ms</string>
+    <string name="interval_field_hint">Millisekunden</string>
+    <string name="interval_range_error">Erlaubt sind %1$d bis %2$d ms.</string>
+
+    <string name="menu_star_title">Stern auf GitHub geben</string>
+    <string name="menu_star_hint">Gefällt dir Hop? Unterstütze das Projekt mit ★</string>
 
     <string name="menu_to_point">Zurück zum Punkt</string>
     <string name="menu_to_point_hint">Zu festem Standort wechseln</string>
@@ -122,7 +135,7 @@
 
     <string name="menu_help">Hilfe</string>
     <string name="help_title">GPS steuern</string>
-    <string name="help_lsposed">Aktiviere das Modul „Hop“ in LSPosed für deine Debug-App und starte sie neu. Wähle das Paket unter „Ziel-App“.\n\nEmpfänger\n%1$s\n\nUnterstützt GPS, Network, Fused und Passive im Android LocationManager (Android 8–16).</string>
+    <string name="help_lsposed">Aktiviere das Modul „Hop“ in LSPosed für deine Debug-App und starte sie neu. Wähle das Paket unter „Ziel-App“.\n\nEmpfänger\n%1$s\n\nUnterstützt GPS, Network, Fused und Passive im Android LocationManager (Android 8–17).</string>
     <string name="help_smali">Der Smali-Modus nutzt den Android-Test-GPS-Anbieter. Stoppe andere GPS-Simulatoren vor dem Start. Hop ändert keine Entwickleroptionen. Tippe danach auf „Stopp“.</string>
     <string name="help_common">\n\nTippe auf die Karte und drücke „Start“. Einstellungen öffnest du über das Zahnrad oder langes Drücken. Im Routenmodus stehen seitliche Schnellbuttons für Geschwindigkeit, Punkte, Schleife, Pause und GPX bereit.\n\nDie Karte wird per GPU-Vektor-Engine aus OpenStreetMap-Daten gerendert.</string>
 

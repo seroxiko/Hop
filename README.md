@@ -6,9 +6,9 @@
 
 **Privacy-first Android GPS test simulator & GPX route player with a 60/120 fps GPU vector map**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-6b4eff.svg?style=flat-square)](https://github.com/seroxiko/Hop/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.1.0-6b4eff.svg?style=flat-square)](https://github.com/seroxiko/Hop/releases/tag/v1.1.0)
 [![Android CI](https://github.com/seroxiko/Hop/actions/workflows/android-ci.yml/badge.svg)](https://github.com/seroxiko/Hop/actions/workflows/android-ci.yml)
-[![Android](https://img.shields.io/badge/Android-8.0%E2%80%9316%20(API%2026%2B)-3ddc84.svg?style=flat-square)](https://developer.android.com/)
+[![Android](https://img.shields.io/badge/Android-8.0%E2%80%9317%20(API%2026%E2%80%9337)-3ddc84.svg?style=flat-square)](https://developer.android.com/)
 [![Map](https://img.shields.io/badge/MapLibre-OpenGL%20ES-00b894.svg?style=flat-square)](https://maplibre.org/)
 [![Themes](https://img.shields.io/badge/Themes-7%20(incl.%20OLED)-ff6b35.svg?style=flat-square)](#map--ui-themes)
 [![Languages](https://img.shields.io/badge/Languages-6-2979ff.svg?style=flat-square)](#languages)
@@ -29,16 +29,16 @@
 
 ## Screenshots
 
-Captured on a physical Android device running **Hop 1.0.0** (MapLibre Native OpenGL ES vector rendering):
+Captured on a physical Android device running **Hop** (MapLibre Native OpenGL ES vector rendering):
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/screenshots/01-tokyo-hop.png" width="245" alt="Hop theme in Tokyo (Shibuya)" />
+      <img src="docs/screenshots/01-moscow-metro-hop.png" width="245" alt="Hop theme in Moscow with metro badges and exit numbers" />
       <br />
-      <strong>Tokyo · Hop Theme</strong>
+      <strong>Moscow · Metro &amp; Exit Numbers</strong>
       <br />
-      <sub>Point mode, lilac pop map &amp; CJK vector labels</sub>
+      <sub>Line-colored M badges, numbered exits &amp; quick route button</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/screenshots/02-paris-mirage-route.png" width="245" alt="Mirage OLED theme with Route Mode side rail in Paris" />
@@ -61,7 +61,7 @@ Captured on a physical Android device running **Hop 1.0.0** (MapLibre Native Ope
       <br />
       <strong>London · Anchor &amp; Settings</strong>
       <br />
-      <sub>Unified menu for Method, Themes, Language &amp; Favorites</sub>
+      <sub>Method, Themes, Language, ms Interval &amp; GitHub Star</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/screenshots/04-newyork-flip-themes.png" width="245" alt="7 Themes picker in New York with Flip theme" />
@@ -85,11 +85,13 @@ Captured on a physical Android device running **Hop 1.0.0** (MapLibre Native Ope
 ## Highlights
 
 - **Crisp GPU Vector Map** — Powered by [MapLibre Native (OpenGL ES)](https://maplibre.org/) rendering OpenStreetMap Shortbread vector tiles (`vector.openstreetmap.org`) with automatic failover to [VersaTiles](https://versatiles.org/) and bundled Noto Sans SDF glyphs for sharp typography at any screen density.
+- **Line-Colored Metro Badges & Exit Numbers** — Displays color-coded **`M`** emblems at subway stations (`z ≥ 11.5`) and numbered exit badges (`z ≥ 14.5`) fetched from OpenStreetMap with local 7-day disk caching.
 - **7 Built-In Map & UI Themes** — Live-switchable palettes across map layers, pins, arrows, dialogs, and HUD buttons, including a true night OLED theme (**Mirage**).
-- **Route Mode Floating Side Toolbar** — Quick-access side rail shown in Route mode: cycle speed presets (long-press to customize), add/finish waypoints, undo last point (long-press to clear route), toggle loop, preview/pause playback, and import/export GPX.
+- **Quick Route Toggle & Side Toolbar** — Dedicated one-tap Route/Point toggle right under the Settings button, plus a floating side rail in Route mode: cycle speed presets (long-press to customize), add/finish waypoints, undo last point (long-press to clear route), toggle loop, preview/pause playback, and import/export GPX.
+- **Configurable Update Interval (ms)** — Tune GPS publish frequency from `50 ms` to `5000 ms` (`250 ms` default) via presets or custom input, applied live.
 - **6 Languages + Per-App Locale** — English, Russian, German, Spanish, French, and Simplified Chinese, switchable directly in Settings or via Android 13+ Per-App Language.
 - **Dual Delivery Engines** — Switch between Android's system test-provider API (**Smali**, default) and a built-in **LSPosed** Xposed module for debuggable apps.
-- **Broad Device Compatibility** — Android 8.0 through Android 16 (API 26–36), OpenGL ES rendering (no Vulkan hardware requirement), universal 4-ABI packaging (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`), adaptive layout for phones, foldables, tablets, split-screen, and keyboard/mouse input.
+- **Broad Device Compatibility** — Android 8.0 through Android 17 (API 26–37), OpenGL ES rendering (no Vulkan hardware requirement), universal 4-ABI packaging (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`), adaptive layout for phones, foldables, tablets, split-screen, and keyboard/mouse input.
 - **Zero Location Permissions** — Hop never declares `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE`, or `SYSTEM_ALERT_WINDOW`.
 
 ---
@@ -126,7 +128,7 @@ Open **⚙ Settings → Language** (or Android 13+ **System Settings → Apps �
 
 ## Route Mode & Side Toolbar
 
-Switch to **⚙ Settings → Route** to reveal the themed vertical toolbar aligned below the Settings gear button:
+Switch to Route mode via the dedicated **Route toggle button** right below the Settings gear (or **⚙ Settings → Route**) to reveal the themed vertical toolbar:
 
 | Button | Tap Action | Long-Press Action |
 | :--- | :--- | :--- |
@@ -153,7 +155,7 @@ Uses Android's standard `LocationManager` test-provider API.
 1. Ensure Location is enabled on the device and stop any other active GPS simulator.
 2. Open **⚙ Settings → Check GPS** to verify that your ROM / mock-location setup allows creating, enabling, and removing a temporary test provider (no coordinates are sent during the check).
 3. Tap anywhere on the map (or enter exact coordinates / pick a favorite) and tap **Start**.
-4. Hop publishes synchronized fixes at 250 ms intervals to `gps` and — only if already present and enabled — `network`.
+4. Hop publishes synchronized fixes at the configured interval (`250 ms` default, tunable `50–5000 ms`) to `gps` and — only if already present and enabled — `network`.
 5. Tap **Stop** (or the **Stop** action in the foreground notification) to cleanly remove the test providers.
 
 Hop never modifies Developer Options or shows mock-location nag prompts on launch.
@@ -167,7 +169,7 @@ Built-in Xposed API 82 module for isolated testing without touching system-wide 
 3. Force-stop and relaunch the target app after changing LSPosed scope.
 4. Set the receiver package in **⚙ Settings → Target app**, pick a point or route, and tap **Start**.
 
-**LSPosed hook coverage (Android 8–16):**
+**LSPosed hook coverage (Android 8–17):**
 - Providers: `gps`, `network`, `fused`, `passive`
 - Methods: `getLastKnownLocation`, `getCurrentLocation` (API 30+), `requestLocationUpdates` (all `LocationListener` overloads), `requestSingleUpdate` (legacy), `isProviderEnabled`, `removeUpdates`
 
@@ -198,7 +200,7 @@ See [SECURITY.md](SECURITY.md) for details and private vulnerability reporting.
 ### Prerequisites
 
 - **JDK 17 or 21** (Android Studio JBR recommended)
-- **Android SDK** with Platform 35 & Build Tools 36.0.0
+- **Android SDK** with Platform 37 (Android 17) & Build Tools 36.0.0
 - Included **Gradle Wrapper 9.6.0** (Android Gradle Plugin 9.3.3)
 
 ### Build & Test Commands
@@ -210,7 +212,7 @@ See [SECURITY.md](SECURITY.md) for details and private vulnerability reporting.
 # Run JVM unit tests
 ./gradlew :app:testDebugUnitTest
 
-# Run full Robolectric UI, localization & multi-screen tests (56 tests)
+# Run full Robolectric UI, localization & multi-screen tests (57 tests)
 ./gradlew -PuiTests :app:testDebugUnitTest
 
 # Run Android Lint

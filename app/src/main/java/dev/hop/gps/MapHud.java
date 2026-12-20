@@ -15,6 +15,7 @@ final class MapHud extends ViewGroup {
     final ActionButton action;
     final TextView credit;
     final ImageButton settings;
+    final RouteChip routeToggle;
     final ScrollView routeScroll;
     final RouteChip routeSpeed, routeAdd, routeUndo, routeLoop, routePlay, routeImport, routeExport;
 
@@ -49,7 +50,13 @@ final class MapHud extends ViewGroup {
         settings.setFocusable(true);
         addView(settings);
 
-        // Floating vertical route toolbar (visible only in Route mode, aligned below gear button)
+        // Quick Route <-> Point mode toggle directly below Settings gear
+        routeToggle = new RouteChip(context, RouteChip.Glyph.ROUTE);
+        routeToggle.setContentDescription(context.getString(R.string.menu_to_route));
+        routeToggle.setTooltipText(context.getString(R.string.menu_to_route));
+        addView(routeToggle);
+
+        // Floating vertical route toolbar (visible only in Route mode, aligned below routeToggle)
         routeScroll = new ScrollView(context);
         routeScroll.setVerticalScrollBarEnabled(false);
         routeScroll.setHorizontalScrollBarEnabled(false);
@@ -99,13 +106,18 @@ final class MapHud extends ViewGroup {
     }
 
     void updateRouteBar(boolean routeMode, boolean editing, Motion m) {
+        Context c = getContext();
+        routeToggle.setActive(routeMode);
+        String toggleCd = c.getString(routeMode ? R.string.menu_to_point : R.string.menu_to_route);
+        routeToggle.setContentDescription(toggleCd);
+        routeToggle.setTooltipText(toggleCd);
+
         int wantVis = routeMode ? VISIBLE : GONE;
         if (routeScroll.getVisibility() != wantVis) {
             routeScroll.setVisibility(wantVis);
             requestLayout();
         }
         if (!routeMode) return;
-        Context c = getContext();
         String sp = speed(m.speeds[m.speedIndex]);
         routeSpeed.setLabel(sp);
         String speedCd = c.getString(R.string.rail_speed_cd, sp);
@@ -288,6 +300,7 @@ final class MapHud extends ViewGroup {
             credit.setTextColor(next.ink);
         }
 
+        routeToggle.applyStyle(next);
         for (int i = 0; i < routeRail.getChildCount(); i++) {
             ((RouteChip) routeRail.getChildAt(i)).applyStyle(next);
         }
@@ -320,11 +333,12 @@ final class MapHud extends ViewGroup {
         credit.measure(exact(textWidth), exact(creditH));
         int hitSize = Math.min(px(48), Math.min(usable, safeH - 2 * margin));
         settings.measure(exact(hitSize), exact(hitSize));
+        routeToggle.measure(exact(hitSize), exact(hitSize));
 
         if (routeScroll.getVisibility() == VISIBLE) {
             int bottomLimit = safeH - margin - Math.max(credit.getMeasuredHeight() + gap,
                     (side ? 0 : credit.getMeasuredHeight()) + gap + action.getMeasuredHeight() + gap);
-            int maxRailH = Math.max(0, bottomLimit - (margin + hitSize + gap));
+            int maxRailH = Math.max(0, bottomLimit - (margin + hitSize + gap + hitSize + gap));
             routeScroll.measure(exact(hitSize), MeasureSpec.makeMeasureSpec(maxRailH, MeasureSpec.AT_MOST));
         } else {
             routeScroll.measure(exact(0), exact(0));
@@ -342,9 +356,16 @@ final class MapHud extends ViewGroup {
         int gearTop = getPaddingTop() + margin;
         int gearBottom = gearTop + settings.getMeasuredHeight();
         settings.layout(r - settings.getMeasuredWidth(), gearTop, r, gearBottom);
+        int toggleTop = gearBottom + gap;
+        int toggleBottom = toggleTop + routeToggle.getMeasuredHeight();
+        int limitBottom = Math.min(y - gap, b - credit.getMeasuredHeight() - gap);
+        if (toggleBottom <= limitBottom) {
+            routeToggle.layout(r - routeToggle.getMeasuredWidth(), toggleTop, r, toggleBottom);
+        } else {
+            routeToggle.layout(r, toggleTop, r, toggleTop);
+        }
         if (routeScroll.getVisibility() == VISIBLE && routeScroll.getMeasuredHeight() > 0) {
-            int railTop = gearBottom + gap;
-            int limitBottom = Math.min(y - gap, b - credit.getMeasuredHeight() - gap);
+            int railTop = toggleBottom + gap;
             int railBottom = Math.min(limitBottom, railTop + routeScroll.getMeasuredHeight());
             if (railBottom > railTop) {
                 routeScroll.layout(r - routeScroll.getMeasuredWidth(), railTop, r, railBottom);
@@ -357,7 +378,7 @@ final class MapHud extends ViewGroup {
 
     /** Compact themed icon/value button for the Route Mode floating side rail. */
     final class RouteChip extends View {
-        enum Glyph { SPEED, ADD, CHECK, UNDO, LOOP, PLAY, PAUSE, IMPORT, EXPORT }
+        enum Glyph { ROUTE, SPEED, ADD, CHECK, UNDO, LOOP, PLAY, PAUSE, IMPORT, EXPORT }
 
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
@@ -428,6 +449,13 @@ final class MapHud extends ViewGroup {
             path.reset();
 
             switch (glyph) {
+                case ROUTE:
+                    c.drawCircle(cx - 5.2f * u, cy + 4.8f * u, 2.1f * u, p);
+                    c.drawCircle(cx + 5.2f * u, cy - 4.8f * u, 2.1f * u, p);
+                    path.moveTo(cx - 3.2f * u, cy + 3.8f * u);
+                    path.cubicTo(cx + 3.6f * u, cy + 3.8f * u, cx - 3.6f * u, cy - 3.8f * u, cx + 3.2f * u, cy - 3.8f * u);
+                    c.drawPath(path, p);
+                    break;
                 case ADD:
                     c.drawLine(cx, cy - 6.5f * u, cx, cy + 6.5f * u, p);
                     c.drawLine(cx - 6.5f * u, cy, cx + 6.5f * u, cy, p);

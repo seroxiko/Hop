@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="xposed_description">Hop — тестовый GPS для отладочных приложений (Android 8–16). Выберите LSPosed в настройках Hop.</string>
+    <string name="xposed_description">Hop — тестовый GPS для отладочных приложений (Android 8–17). Выберите LSPosed в настройках Hop.</string>
 
     <!-- HUD & Map -->
     <string name="action_start">Старт</string>
@@ -53,6 +53,19 @@
     <string name="menu_language">Язык</string>
     <string name="menu_language_sub">Язык интерфейса</string>
     <string name="lang_system">Как в системе</string>
+
+    <string name="menu_interval">Интервал обновления</string>
+    <string name="menu_interval_hint">Частота отправки GPS (мс)</string>
+    <string name="interval_unit">%1$d мс</string>
+    <string name="interval_default">По умолчанию</string>
+    <string name="interval_custom">Своё значение…</string>
+    <string name="interval_custom_hint">Задать от %1$d до %2$d мс</string>
+    <string name="interval_dialog_title">Интервал, мс</string>
+    <string name="interval_field_hint">Миллисекунды</string>
+    <string name="interval_range_error">Допустимо от %1$d до %2$d мс.</string>
+
+    <string name="menu_star_title">Поставить звезду на GitHub</string>
+    <string name="menu_star_hint">Нравится Hop? Поддержите проект ★ на GitHub</string>
 
     <string name="menu_to_point">Вернуться к точке</string>
     <string name="menu_to_point_hint">Переключиться на одну точку</string>
@@ -126,7 +139,7 @@
 
     <string name="menu_help">Как пользоваться</string>
     <string name="help_title">Как управлять GPS</string>
-    <string name="help_lsposed">Включите модуль «Hop» в LSPosed для вашего отладочного приложения и перезапустите его. Выберите получателя в настройках Hop через «Приложение».\n\nПолучатель\n%1$s\n\nПоддерживаются провайдеры GPS, Network, Fused и Passive в Android LocationManager (Android 8–16). Статус передачи означает отправку, приём проверяйте в приложении.</string>
+    <string name="help_lsposed">Включите модуль «Hop» в LSPosed для вашего отладочного приложения и перезапустите его. Выберите получателя в настройках Hop через «Приложение».\n\nПолучатель\n%1$s\n\nПоддерживаются провайдеры GPS, Network, Fused и Passive в Android LocationManager (Android 8–17). Статус передачи означает отправку, приём проверяйте в приложении.</string>
     <string name="help_smali">В режиме Smali используется системный тестовый GPS. Доступ зависит от прошивки и уже установленных модулей. Hop сам не устанавливает патчи. Кнопка «Проверить GPS» в меню проверяет доступ через системную службу без передачи координат. Приложение не меняет параметры разработчика. Перед стартом остановите другие симуляторы GPS. Hop отправляет одну позицию через GPS и, если включён, сетевой источник Android. Тестовые данные могут получать другие приложения. После проверки нажмите «Стоп».</string>
     <string name="help_common">\n\nКоснитесь карты в нужном месте. Точка останется под пальцем. Нажмите «Старт». Настройки открываются шестерёнкой справа вверху или долгим нажатием на карту или кнопку. Чтобы передвинуть карту, проведите по ней одним или двумя пальцами. Для изменения масштаба сведите или разведите пальцы.\n\nДля смены метода остановите передачу и откройте «Метод». В разделе «Оформление» доступно 7 тем карты: Hop, Anchor, Stroke, Mirage (тёмная OLED), Shift, Moss и Flip. В режиме «Маршрут» сбоку доступны быстрые кнопки: скорость, добавление и удаление точек, цикл, пауза и импорт/экспорт GPX.\n\nКарта рисуется аппаратно в векторном формате на базе данных OpenStreetMap. Сервер получает IP-адрес и номера видимых участков.</string>
 

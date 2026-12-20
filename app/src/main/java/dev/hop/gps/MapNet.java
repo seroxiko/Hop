@@ -115,6 +115,7 @@ final class MapNet {
         }
 
         private Response fetchWithFailover(Chain chain, Request primary, String fallbackUrl) throws IOException {
+            if (isCanceled(chain)) throw new IOException("Canceled");
             Request secondary = primary.newBuilder().url(fallbackUrl).build();
             boolean primaryBlocked = SystemClock.uptimeMillis() < primaryBlockedUntil;
 
@@ -136,11 +137,14 @@ final class MapNet {
                 firstResponse.close();
                 firstResponse = null;
             } catch (IOException ex) {
+                if (isCanceled(chain)) throw ex;
                 firstError = ex;
                 if (!primaryBlocked) {
                     primaryBlockedUntil = SystemClock.uptimeMillis() + 15_000L;
                 }
             }
+
+            if (isCanceled(chain)) throw firstError != null ? firstError : new IOException("Canceled");
 
             try {
                 Response secondResponse = chain.proceed(second);
@@ -149,13 +153,17 @@ final class MapNet {
                     notifyListener(true);
                     return secondResponse;
                 }
-                notifyListener(false);
+                if (!isCanceled(chain)) notifyListener(false);
                 return secondResponse;
             } catch (IOException secondError) {
-                notifyListener(false);
+                if (!isCanceled(chain)) notifyListener(false);
                 if (firstError != null) throw firstError;
                 throw secondError;
             }
+        }
+
+        private static boolean isCanceled(Chain chain) {
+            return chain.call().isCanceled() || Thread.currentThread().isInterrupted();
         }
 
         private void notifyListener(boolean ok) {

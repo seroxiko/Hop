@@ -31,7 +31,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
  * Lives only in a user-selected, debuggable app. No system_server hooks.
- * Supports Android 8–16 (API 26–36) LocationManager APIs and providers (gps, network, fused, passive).
+ * Supports Android 8–17 (API 26–37) LocationManager APIs and providers (gps, network, fused, passive).
  */
 public final class HopModule implements IXposedHookLoadPackage {
     private static final String ACTION = Output.ACTION;

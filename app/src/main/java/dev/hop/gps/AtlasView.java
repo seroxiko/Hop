@@ -14,6 +14,7 @@ import org.maplibre.android.MapLibre;
 import org.maplibre.android.camera.CameraPosition;
 import org.maplibre.android.camera.CameraUpdateFactory;
 import org.maplibre.android.geometry.LatLng;
+import org.maplibre.android.geometry.LatLngBounds;
 import org.maplibre.android.maps.MapLibreMap;
 import org.maplibre.android.maps.MapLibreMapOptions;
 import org.maplibre.android.maps.MapView;
@@ -44,15 +45,26 @@ import static dev.hop.gps.Ui.*;
 final class AtlasView extends FrameLayout {
     interface Tap { void select(Motion.Point p); }
 
+    private static final String SRC_METRO_STATIONS = "hop-metro-stations-src";
+    private static final String SRC_METRO_EXITS = "hop-metro-exits-src";
     private static final String SRC_ROUTE = "hop-route-src";
     private static final String SRC_WAYPOINTS = "hop-waypoints-src";
     private static final String SRC_MARKER = "hop-marker-src";
+    private static final String LAYER_METRO_STATION_BG = "hop-metro-stations-bg";
+    private static final String LAYER_METRO_STATION_M = "hop-metro-stations-m";
+    private static final String LAYER_METRO_EXIT_BG = "hop-metro-exits-bg";
+    private static final String LAYER_METRO_EXIT_REF = "hop-metro-exits-ref";
     private static final String LAYER_ROUTE_CASE = "hop-route-casing";
     private static final String LAYER_ROUTE_LINE = "hop-route-line";
     private static final String LAYER_WAYPOINTS = "hop-waypoints";
     private static final String LAYER_MARKER = "hop-marker";
     private static final String ICON_PIN = "hop-pin-icon";
     private static final String ICON_ARROW = "hop-arrow-icon";
+    private static final String ICON_METRO = "hop-metro-icon";
+    private static final String[] BASE_MAP_PROBE_LAYERS = {
+            "water-ocean", "water-polygons", "land-residential", "land-park",
+            "buildings-fill", "road-minor-fill", "road-primary-fill", "road-motorway-fill"
+    };
 
     private static final double MIN_ZOOM = 2.0;
     private static final double MAX_ZOOM = 19.0;
@@ -75,13 +87,30 @@ final class AtlasView extends FrameLayout {
     private MapView mapView;
     private MapLibreMap glMap;
     private Style glStyle;
+    private GeoJsonSource metroStationsSource, metroExitsSource;
     private GeoJsonSource routeSource, waypointsSource, markerSource;
+    private MetroOverlay metroOverlay;
     private TextView statusPill;
     private final MapNet.Listener tileListener = ok -> post(() -> handleTileResult(ok));
     private boolean hadTileSuccess;
+    private int consecutiveTileErrors;
     private boolean styleReady;
     private boolean nativeCanRetry;
     private String nativeMessage;
+    private final Runnable showErrorPill = this::maybeShowErrorPill;
+
+    private void maybeShowErrorPill() {
+        if (!nativeEngine || hadTileSuccess || consecutiveTileErrors == 0) return;
+        if (hasRenderedMapFeatures()) {
+            hadTileSuccess = true;
+            consecutiveTileErrors = 0;
+            clearErrorPill();
+            return;
+        }
+        nativeCanRetry = true;
+        nativeMessage = getContext().getString(R.string.map_unavailable_retry);
+        refreshPill();
+    }
     private int appliedPadTop = -1, appliedPadBottom = -1;
     private long overlayStamp = Long.MIN_VALUE;
     private double lastCameraLat = Double.NaN, lastCameraLon = Double.NaN;
@@ -175,6 +204,10 @@ final class AtlasView extends FrameLayout {
     void onCreate(Bundle savedInstanceState) {
         if (!nativeEngine || mapView == null) return;
         mapView.onCreate(savedInstanceState);
+        metroOverlay = new MetroOverlay(getContext(), this::applyMetroData);
+        mapView.addOnDidFinishRenderingMapListener(fully -> {
+            if (fully) post(this::checkMapRendered);
+        });
         MapNet.setListener(tileListener);
         mapView.getMapAsync(this::onMapReady);
     }
@@ -200,6 +233,11 @@ final class AtlasView extends FrameLayout {
     }
 
     void onDestroy() {
+        removeCallbacks(showErrorPill);
+        if (metroOverlay != null) {
+            metroOverlay.close();
+            metroOverlay = null;
+        }
         if (mapView != null) {
             MapNet.clearListener(tileListener);
             mapView.onDestroy();
@@ -236,7 +274,10 @@ final class AtlasView extends FrameLayout {
             }
         });
         mapLibre.addOnCameraMoveListener(this::syncCameraFromMap);
-        mapLibre.addOnCameraIdleListener(this::syncCameraFromMap);
+        mapLibre.addOnCameraIdleListener(() -> {
+            syncCameraFromMap();
+            requestMetroUpdate();
+        });
 
         mapLibre.addOnMapClickListener(point -> {
             follow = false;
@@ -328,6 +369,8 @@ final class AtlasView extends FrameLayout {
         if (glMap == null) return;
         styleReady = false;
         glStyle = null;
+        metroStationsSource = null;
+        metroExitsSource = null;
         routeSource = null;
         waypointsSource = null;
         markerSource = null;
@@ -345,13 +388,63 @@ final class AtlasView extends FrameLayout {
 
         loaded.addImage(ICON_PIN, MapIcons.pin(style));
         loaded.addImage(ICON_ARROW, MapIcons.routeArrow(style));
+        loaded.addImage(ICON_METRO, MapIcons.metroGlyph());
 
+        metroStationsSource = new GeoJsonSource(SRC_METRO_STATIONS);
+        metroExitsSource = new GeoJsonSource(SRC_METRO_EXITS);
         routeSource = new GeoJsonSource(SRC_ROUTE);
         waypointsSource = new GeoJsonSource(SRC_WAYPOINTS);
         markerSource = new GeoJsonSource(SRC_MARKER);
+        loaded.addSource(metroStationsSource);
+        loaded.addSource(metroExitsSource);
         loaded.addSource(routeSource);
         loaded.addSource(waypointsSource);
         loaded.addSource(markerSource);
+
+        int badgeStroke = style.dark ? 0xff0d1117 : 0xffffffff;
+        CircleLayer metroStationBg = new CircleLayer(LAYER_METRO_STATION_BG, SRC_METRO_STATIONS).withProperties(
+                PropertyFactory.circleColor(Expression.toColor(Expression.get("color"))),
+                PropertyFactory.circleRadius(Expression.interpolate(Expression.linear(), Expression.zoom(),
+                        Expression.stop(11.5, 6.2f), Expression.stop(15.0, 8.8f), Expression.stop(18.0, 10.2f))),
+                PropertyFactory.circleStrokeColor(badgeStroke),
+                PropertyFactory.circleStrokeWidth(1.8f)
+        );
+        metroStationBg.setMinZoom(11.5f);
+
+        SymbolLayer metroStationIcon = new SymbolLayer(LAYER_METRO_STATION_M, SRC_METRO_STATIONS).withProperties(
+                PropertyFactory.iconImage(ICON_METRO),
+                PropertyFactory.iconSize(Expression.interpolate(Expression.linear(), Expression.zoom(),
+                        Expression.stop(11.5, 0.56f), Expression.stop(15.0, 0.78f), Expression.stop(18.0, 0.90f))),
+                PropertyFactory.iconAllowOverlap(true),
+                PropertyFactory.iconIgnorePlacement(true)
+        );
+        metroStationIcon.setMinZoom(11.5f);
+
+        CircleLayer metroExitBg = new CircleLayer(LAYER_METRO_EXIT_BG, SRC_METRO_EXITS).withProperties(
+                PropertyFactory.circleColor(Expression.toColor(Expression.get("color"))),
+                PropertyFactory.circleRadius(Expression.switchCase(
+                        Expression.get("hasRef"),
+                        Expression.interpolate(Expression.linear(), Expression.zoom(),
+                                Expression.stop(14.5, 6.8f), Expression.stop(16.5, 8.6f), Expression.stop(18.5, 9.8f)),
+                        Expression.interpolate(Expression.linear(), Expression.zoom(),
+                                Expression.stop(14.5, 3.4f), Expression.stop(17.0, 4.6f))
+                )),
+                PropertyFactory.circleStrokeColor(badgeStroke),
+                PropertyFactory.circleStrokeWidth(1.5f)
+        );
+        metroExitBg.setMinZoom(14.5f);
+
+        SymbolLayer metroExitRef = new SymbolLayer(LAYER_METRO_EXIT_REF, SRC_METRO_EXITS).withProperties(
+                PropertyFactory.textField(Expression.get("ref")),
+                PropertyFactory.textFont(new String[]{"noto_sans_bold"}),
+                PropertyFactory.textSize(Expression.interpolate(Expression.linear(), Expression.zoom(),
+                        Expression.stop(14.5, 8.5f), Expression.stop(16.5, 10.5f), Expression.stop(18.5, 11.8f))),
+                PropertyFactory.textColor(0xffffffff),
+                PropertyFactory.textAllowOverlap(true),
+                PropertyFactory.textIgnorePlacement(true)
+        );
+        metroExitRef.setFilter(Expression.eq(Expression.get("hasRef"), Expression.literal(true)));
+        metroExitRef.setMinZoom(14.5f);
 
         LineLayer routeCasing = new LineLayer(LAYER_ROUTE_CASE, SRC_ROUTE).withProperties(
                 PropertyFactory.lineColor(style.dark ? 0xff0d1117 : 0xffffffff),
@@ -382,6 +475,10 @@ final class AtlasView extends FrameLayout {
                 PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP)
         );
 
+        loaded.addLayer(metroStationBg);
+        loaded.addLayer(metroStationIcon);
+        loaded.addLayer(metroExitBg);
+        loaded.addLayer(metroExitRef);
         loaded.addLayer(routeCasing);
         loaded.addLayer(routeLine);
         loaded.addLayer(waypoints);
@@ -389,25 +486,74 @@ final class AtlasView extends FrameLayout {
 
         overlayStamp = Long.MIN_VALUE;
         syncOverlays();
+        requestMetroUpdate();
+    }
+
+    private void applyMetroData(FeatureCollection stations, FeatureCollection exits) {
+        if (!nativeEngine || glStyle == null || !glStyle.isFullyLoaded()) return;
+        if (metroStationsSource != null) metroStationsSource.setGeoJson(stations);
+        if (metroExitsSource != null) metroExitsSource.setGeoJson(exits);
+    }
+
+    private void requestMetroUpdate() {
+        if (!nativeEngine || metroOverlay == null || glMap == null || getWidth() <= 0 || getHeight() <= 0) return;
+        double zoom = glMap.getCameraPosition().zoom + 1.0;
+        if (zoom < MetroOverlay.MIN_ZOOM) return;
+        try {
+            LatLngBounds bounds = glMap.getProjection().getVisibleRegion().latLngBounds;
+            if (bounds != null) {
+                metroOverlay.updateViewport(bounds.getLatSouth(), bounds.getLonWest(),
+                        bounds.getLatNorth(), bounds.getLonEast(), zoom, style);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean hasRenderedMapFeatures() {
+        if (glMap == null || glStyle == null || !glStyle.isFullyLoaded() || getWidth() <= 0 || getHeight() <= 0) return false;
+        try {
+            RectF box = new RectF(0, 0, getWidth(), getHeight());
+            return !glMap.queryRenderedFeatures(box, BASE_MAP_PROBE_LAYERS).isEmpty();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private void checkMapRendered() {
+        if (hasRenderedMapFeatures()) {
+            hadTileSuccess = true;
+            consecutiveTileErrors = 0;
+            removeCallbacks(showErrorPill);
+            clearErrorPill();
+        }
+    }
+
+    private void clearErrorPill() {
+        if (nativeMessage != null || nativeCanRetry) {
+            nativeCanRetry = false;
+            nativeMessage = null;
+            refreshPill();
+        }
     }
 
     private void handleTileResult(boolean ok) {
         if (ok) {
             hadTileSuccess = true;
-            if (nativeMessage != null || nativeCanRetry) {
-                nativeCanRetry = false;
-                nativeMessage = null;
-                refreshPill();
-            }
+            consecutiveTileErrors = 0;
+            removeCallbacks(showErrorPill);
+            clearErrorPill();
         } else if (!hadTileSuccess && !nativeCanRetry) {
-            nativeCanRetry = true;
-            nativeMessage = getContext().getString(R.string.map_unavailable_retry);
-            refreshPill();
+            consecutiveTileErrors++;
+            removeCallbacks(showErrorPill);
+            postDelayed(showErrorPill, 1600L);
         }
     }
 
     private void retryNative() {
         MapNet.resetFailover();
+        hadTileSuccess = false;
+        consecutiveTileErrors = 0;
+        removeCallbacks(showErrorPill);
         nativeCanRetry = false;
         nativeMessage = getContext().getString(R.string.map_loading);
         refreshPill();
@@ -631,7 +777,10 @@ final class AtlasView extends FrameLayout {
         camera.width = w;
         camera.height = h;
         displayed = camera;
-        if (nativeEngine) applyPaddingIfNeeded();
+        if (nativeEngine) {
+            applyPaddingIfNeeded();
+            if (oldW == 0 && w > 0) post(this::requestMetroUpdate);
+        }
     }
 
     @Override public boolean onGenericMotionEvent(MotionEvent event) {

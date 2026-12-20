@@ -516,19 +516,27 @@ public class ScreenTest {
             map.measure(w,h);map.layout(0,0,d[0],d[1]);hud.measure(w,h);hud.layout(0,0,d[0],d[1]);
             String name=d[0]+"x"+d[1]+" / "+d[2];
             assertEquals(name,d[2],ctx.getResources().getDisplayMetrics().densityDpi);
-            assertEquals(name,4,hud.getChildCount());
+            assertEquals(name,5,hud.getChildCount());
+            assertEquals(name,View.VISIBLE,hud.routeToggle.getVisibility());
             assertEquals(name,View.GONE,hud.routeScroll.getVisibility());
             android.graphics.Rect bounds=new android.graphics.Rect(d[3],d[4],d[0]-d[5],d[1]-d[6]);
             android.graphics.Rect button=new android.graphics.Rect(),credit=new android.graphics.Rect();
             hud.action.getHitRect(button);hud.credit.getHitRect(credit);
-            android.graphics.Rect gear=new android.graphics.Rect();
+            android.graphics.Rect gear=new android.graphics.Rect(), toggle=new android.graphics.Rect();
             hud.settings.getHitRect(gear);
+            hud.routeToggle.getHitRect(toggle);
             assertTrue(name+" gear "+gear,bounds.contains(gear));
             assertEquals(name,Ui.dp(ctx,48),gear.width());assertEquals(name,gear.width(),gear.height());
             assertTrue(name,gear.top-bounds.top<=Ui.dp(ctx,10));
             assertTrue(name,bounds.right-gear.right<=Ui.dp(ctx,10));
             assertFalse(name,android.graphics.Rect.intersects(button,gear));
             assertFalse(name,android.graphics.Rect.intersects(credit,gear));
+            if(!toggle.isEmpty()){
+                assertTrue(name+" toggle "+toggle,bounds.contains(toggle));
+                assertTrue(name+" toggle below gear",toggle.top>=gear.bottom);
+                assertFalse(name+" toggle vs button",android.graphics.Rect.intersects(toggle,button));
+                assertFalse(name+" toggle vs credit",android.graphics.Rect.intersects(toggle,credit));
+            }
             assertTrue(name+" button "+button,bounds.contains(button));
             assertTrue(name+" credit "+credit,bounds.contains(credit));
             assertTrue(name,button.height()>=Ui.dp(ctx,48));
@@ -539,7 +547,7 @@ public class ScreenTest {
             hud.action.setState(true);
             assertEquals(name,"Стоп",hud.action.getText().toString());
 
-            // Route Mode side rail must fit inside safe bounds without overlapping gear, action, or credit
+            // Route Mode side rail must fit inside safe bounds without overlapping gear, toggle, action, or credit
             hud.updateRouteBar(true,true,State.m);
             hud.measure(w,h);hud.layout(0,0,d[0],d[1]);
             assertEquals(name,View.VISIBLE,hud.routeScroll.getVisibility());
@@ -548,6 +556,7 @@ public class ScreenTest {
             if(!rail.isEmpty()){
                 assertTrue(name+" rail "+rail+" bounds "+bounds,bounds.contains(rail));
                 assertFalse(name+" rail vs gear",android.graphics.Rect.intersects(rail,gear));
+                assertFalse(name+" rail vs toggle",android.graphics.Rect.intersects(rail,toggle));
                 assertFalse(name+" rail vs button",android.graphics.Rect.intersects(rail,button));
                 assertFalse(name+" rail vs credit",android.graphics.Rect.intersects(rail,credit));
             }
@@ -1043,6 +1052,11 @@ public class ScreenTest {
                 assertFalse(wrapped.getString(R.string.route_length_sub, "1.20 km", 4).isEmpty());
                 assertFalse(wrapped.getString(R.string.help_lsposed, State.DEMO).isEmpty());
                 assertFalse(wrapped.getString(R.string.help_smali).isEmpty());
+                assertFalse(wrapped.getString(R.string.menu_interval).isEmpty());
+                assertFalse(wrapped.getString(R.string.interval_unit, 250).isEmpty());
+                assertFalse(wrapped.getString(R.string.interval_range_error, 50, 5000).isEmpty());
+                assertFalse(wrapped.getString(R.string.menu_star_title).isEmpty());
+                assertFalse(wrapped.getString(R.string.menu_star_hint).isEmpty());
                 assertTrue(wrapped.getString(R.string.err_enable_provider_failed, "network").contains("network"));
                 for (MapStyle style : MapStyle.values()) {
                     assertFalse(style.subtitle(wrapped).isEmpty());
@@ -1136,9 +1150,62 @@ public class ScreenTest {
             assertTrue(State.m.route.isEmpty());
             assertFalse(hud.routeUndo.isEnabled());
 
-            // Back to Point hides side rail
-            menuItem(content, "Вернуться к точке");
+            // Back to Point via quick routeToggle button below Settings gear
+            assertTrue(hud.routeToggle.performClick());
+            assertFalse(State.m.routeMode);
             assertEquals(View.GONE, hud.routeScroll.getVisibility());
+            assertTrue(hud.routeToggle.performClick());
+            assertTrue(State.m.routeMode);
+            assertEquals(View.VISIBLE, hud.routeScroll.getVisibility());
+            assertTrue(hud.routeToggle.performClick());
+            assertFalse(State.m.routeMode);
+            assertEquals(View.GONE, hud.routeScroll.getVisibility());
+        }
+    }
+
+    @Test public void intervalSettingGithubStarAndMetroParsingWork() {
+        try {
+            assertEquals(250, State.intervalMs);
+            try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup()) {
+                View content = controller.get().findViewById(android.R.id.content);
+                AtlasView map = atlas(content);
+                MapHud hud = (MapHud) ((ViewGroup) map.getParent()).getChildAt(1);
+                assertTrue(hud.settings.performClick());
+                AlertDialog menu = ShadowAlertDialog.getLatestAlertDialog();
+                android.widget.ListView list = menu.getListView();
+                // Last item in Settings must be the GitHub Star prompt
+                String lastItem = list.getItemAtPosition(list.getCount() - 1).toString();
+                assertTrue("Expected GitHub star row at bottom, got: " + lastItem, lastItem.contains("GitHub"));
+                assertNotNull(list.getAdapter().getView(list.getCount() - 1, null, list));
+                chooseItem("Интервал обновления");
+                chooseItem("500");
+                assertEquals(500, State.intervalMs);
+            }
+            State.prefs = null;
+            State.init(RuntimeEnvironment.getApplication());
+            assertEquals(500, State.intervalMs);
+
+            // Metro overlay Overpass parser, color normalization, exit number cleanup, and glyph bitmap
+            String sampleJson = "{\"elements\":["
+                    + "{\"type\":\"node\",\"lat\":55.757,\"lon\":37.615,\"tags\":{\"railway\":\"station\",\"station\":\"subway\",\"name\":\"Охотный ряд\",\"colour\":\"red\"}},"
+                    + "{\"type\":\"node\",\"lat\":55.756,\"lon\":37.616,\"tags\":{\"railway\":\"subway_entrance\",\"ref\":\"Выход 7\",\"colour\":\"lightblue\"}},"
+                    + "{\"type\":\"node\",\"lat\":55.755,\"lon\":37.617,\"tags\":{\"railway\":\"subway_entrance\",\"ref\":\"3;4\",\"colour\":\"#00897B\"}}"
+                    + "]}";
+            java.util.List<MetroOverlay.Item> items = MetroOverlay.parseOverpass(sampleJson);
+            assertEquals(3, items.size());
+            assertFalse(items.get(0).exit);
+            assertEquals("#e53935", items.get(0).color);
+            assertTrue(items.get(1).exit);
+            assertEquals("7", items.get(1).label);
+            assertEquals("#00acc1", items.get(1).color);
+            assertEquals("3", items.get(2).label);
+            assertEquals("#00897b", items.get(2).color);
+            Bitmap metro = MapIcons.metroGlyph();
+            assertEquals(MapIcons.DENSITY_DPI, metro.getDensity());
+            assertTrue(metro.getWidth() >= 64);
+        } finally {
+            State.intervalMs = State.DEFAULT_INTERVAL_MS;
+            State.save();
         }
     }
 }

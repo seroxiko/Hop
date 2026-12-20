@@ -12,10 +12,15 @@ final class State {
     static Output.Method method=Output.Method.SMALI;
     static boolean scoped(){return method==Output.Method.LSPOSED;}
     static final String DEMO = "com.example.debug";
+    static final int DEFAULT_INTERVAL_MS = 250;
+    static final int MIN_INTERVAL_MS = 50;
+    static final int MAX_INTERVAL_MS = 5000;
     static final Motion m = new Motion();
     static SharedPreferences prefs;
     static boolean running;
     static String target;
+    static int intervalMs = DEFAULT_INTERVAL_MS;
+    static int clampInterval(int ms) { return Math.max(MIN_INTERVAL_MS, Math.min(MAX_INTERVAL_MS, ms)); }
     private static java.lang.ref.WeakReference<SimulationService> live=new java.lang.ref.WeakReference<>(null);
     static void attach(SimulationService service) { live=new java.lang.ref.WeakReference<>(service); }
     static SimulationService service() { return live.get(); }
@@ -29,6 +34,7 @@ final class State {
         method=Output.Method.read(prefs.getString("method",null));
         m.loop=prefs.getBoolean("loop",false);
         m.speedIndex=prefs.getInt("speed",0);
+        intervalMs=clampInterval(prefs.getInt("interval_ms",DEFAULT_INTERVAL_MS));
         for(int i=0;i<3;i++) m.speeds[i]=prefs.getFloat("preset"+i,(float)m.speeds[i]);
         try {
             m.place(new Motion.Point(Double.parseDouble(prefs.getString("lat","55.751244")),
@@ -63,6 +69,7 @@ final class State {
         savePosition();
         SharedPreferences.Editor ed=prefs.edit()
             .putString("target",target).putBoolean("loop",m.loop).putInt("speed",m.speedIndex)
+            .putInt("interval_ms",intervalMs)
             .putString("route",json(m.route)).putString("favorites",json(m.favorites));
         for(int i=0;i<3;i++) ed.putFloat("preset"+i,(float)m.speeds[i]);
         ed.apply();

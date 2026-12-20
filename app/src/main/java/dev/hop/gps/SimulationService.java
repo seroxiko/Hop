@@ -10,7 +10,7 @@ public final class SimulationService extends Service {
     private static final String STOP="stop";
     private final Handler h=new Handler(Looper.getMainLooper());
     private Output output;
-    static final int INTERVAL_MS=250;
+    static final int INTERVAL_MS=State.DEFAULT_INTERVAL_MS;
     private long last;
     private boolean closed;
     @Override protected void attachBaseContext(Context base){super.attachBaseContext(AppLocale.wrap(base));}
@@ -62,11 +62,11 @@ public final class SimulationService extends Service {
         public void run(){
             if(closed)return;
             long now=SystemClock.elapsedRealtime();
-            State.m.tick(Math.min(1,(now-last)/1000d)); last=now;
+            State.m.tick(Math.min(5.0,Math.max(0.0,(now-last)/1000d))); last=now;
             try { output.publish(State.location()); }
             catch(RuntimeException e) { fail(e);return; }
             if(State.m.routeMode) State.changed();
-            h.postDelayed(this,INTERVAL_MS);
+            h.postDelayed(this,State.intervalMs);
         }
     };
     void finishSession(){
